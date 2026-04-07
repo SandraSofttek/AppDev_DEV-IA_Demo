@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "skills": {
+    "pocketbase-best-practices": {
+      "source": "greendesertsnow/pocketbase-skills",
+      "sourceType": "github",
+      "computedHash": "a01b7fda14289b3e7bb5b399e663ab1b76b6cb70712663f7c8a3cb1de20c369c"
+    }
+  }
+}
