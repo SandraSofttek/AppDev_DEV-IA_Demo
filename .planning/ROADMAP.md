@@ -19,6 +19,12 @@
 8. Historial de cambios registra modificaciones
 9. Búsqueda avanzada con filtros combinables
 
+**Plans:** 4 plans
+- [ ] 01-01-PLAN.md — Autenticación (register, login, logout, recovery)
+- [ ] 01-02-PLAN.md — Tickets (CRUD, list, detail)
+- [ ] 01-03-PLAN.md — Comentarios, historial, búsqueda
+- [ ] 01-04-PLAN.md — Gestión agente (view, take, transition, reassign)
+
 **Depends on:** —
 
 ---
