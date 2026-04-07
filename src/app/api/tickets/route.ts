@@ -56,17 +56,36 @@ export async function GET(request: NextRequest) {
     const priority = searchParams.get('priority');
     const category = searchParams.get('category');
     const search = searchParams.get('search');
+    const view = searchParams.get('view'); // assigned | department | all
 
     // Build filter
     let filter = '';
     
-    // Filter by user role
+    // Filter by user role and view type
     if (user.role === 'cliente') {
       filter = `client="${user.id}"`;
     } else if (user.role === 'agente') {
-      filter = `assignedTo="${user.id}" || departmentId="${user.departmentId}"`;
+      if (view === 'assigned') {
+        // GTA-01: Agent's assigned tickets
+        filter = `assignedTo="${user.id}"`;
+      } else if (view === 'department') {
+        // GTA-02: Unassigned tickets in agent's department
+        filter = `assignedTo=null && departmentId="${user.departmentId}"`;
+      } else if (view === 'all') {
+        // All tickets in department (including assigned to others)
+        filter = `departmentId="${user.departmentId}"`;
+      } else {
+        // Default: agent's assigned tickets
+        filter = `assignedTo="${user.id}" || departmentId="${user.departmentId}"`;
+      }
+    } else if (user.role === 'supervisor') {
+      if (view === 'assigned') {
+        filter = `assignedTo="${user.id}"`;
+      } else if (view === 'department') {
+        filter = `departmentId="${user.departmentId}"`;
+      }
+      // Supervisor can see all by default
     }
-    // Supervisor can see all
 
     // Add status filter
     if (status) {
