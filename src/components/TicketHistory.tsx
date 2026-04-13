@@ -8,25 +8,25 @@ interface TicketHistoryProps {
 
 interface HistoryEntry {
   id: string;
-  action: string;
+  fieldChanged: string;
   oldValue: string;
   newValue: string;
   createdAt: string;
   expand?: {
-    user?: { firstName: string; lastName: string };
+    changedBy?: { firstName: string; lastName: string };
   };
 }
 
 const actionLabels: Record<string, string> = {
-  estado_changed: 'Cambio de estado',
-  priority_changed: 'Cambio de prioridad',
-  assigned: 'Asignación',
+  status: 'Cambio de estado',
+  priority: 'Cambio de prioridad',
+  assignedTo: 'Asignación',
 };
 
 const actionIcons: Record<string, string> = {
-  estado_changed: '🔄',
-  priority_changed: '⚡',
-  assigned: '👤',
+  status: '🔄',
+  priority: '⚡',
+  assignedTo: '👤',
 };
 
 export function TicketHistory({ ticketId }: TicketHistoryProps) {
@@ -86,17 +86,17 @@ export function TicketHistory({ ticketId }: TicketHistoryProps) {
               {history.map((entry) => (
                 <div key={entry.id} className="flex gap-3">
                   <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-sm">
-                    {actionIcons[entry.action] || '📝'}
+                    {actionIcons[entry.fieldChanged] || '📝'}
                   </div>
                   <div className="flex-1">
                     <div className="font-medium text-sm">
-                      {actionLabels[entry.action] || entry.action}
+                      {actionLabels[entry.fieldChanged] || entry.fieldChanged}
                     </div>
                     <div className="text-sm text-gray-600">
                       {entry.oldValue || '(ninguno)'} → <strong>{entry.newValue}</strong>
                     </div>
                     <div className="text-xs text-gray-400 mt-1">
-                      {entry.expand?.user?.firstName} {entry.expand?.user?.lastName} • {formatDate(entry.createdAt)}
+                      {entry.expand?.changedBy?.firstName} {entry.expand?.changedBy?.lastName} • {formatDate(entry.createdAt)}
                     </div>
                   </div>
                 </div>

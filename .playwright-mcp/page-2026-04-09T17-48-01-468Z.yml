@@ -1,0 +1,57 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e13]:
+    - generic [ref=e14]:
+      - generic [ref=e15]:
+        - heading "Gestión de Tickets" [level=1] [ref=e16]
+        - paragraph [ref=e17]: Bienvenido, ()
+      - button "Cerrar Sesión" [ref=e18]
+    - generic [ref=e20]:
+      - tablist [ref=e21]:
+        - tab "Mis Tickets" [selected] [ref=e22]
+        - tab "Departamento" [ref=e23]
+        - tab "Todos" [ref=e24]
+      - tabpanel "Mis Tickets" [ref=e25]:
+        - button "Crear Nuevo Ticket" [ref=e27]
+        - generic [ref=e28]:
+          - combobox [ref=e29]:
+            - generic [ref=e30]: Prioridad
+            - img: ▼
+          - textbox [ref=e31]
+          - combobox [ref=e32]:
+            - generic [ref=e33]: Categoría
+            - img: ▼
+          - textbox [ref=e34]
+        - table [ref=e37]:
+          - rowgroup [ref=e38]:
+            - 'row "Ticket # Cliente Título Asignado a Estado Prioridad Fecha Acciones" [ref=e39]':
+              - 'columnheader "Ticket #" [ref=e40]'
+              - columnheader "Cliente" [ref=e41]
+              - columnheader "Título" [ref=e42]
+              - columnheader "Asignado a" [ref=e43]
+              - columnheader "Estado" [ref=e44]
+              - columnheader "Prioridad" [ref=e45]
+              - columnheader "Fecha" [ref=e46]
+              - columnheader "Acciones" [ref=e47]
+          - rowgroup [ref=e48]:
+            - row "TKT-2026-00001 - Ticket de prueba automatizado Sin asignar nuevo media Invalid Date" [ref=e49] [cursor=pointer]:
+              - cell "TKT-2026-00001" [ref=e50]
+              - cell "-" [ref=e51]
+              - cell "Ticket de prueba automatizado" [ref=e52]
+              - cell "Sin asignar" [ref=e53]:
+                - generic [ref=e54]: Sin asignar
+              - cell "nuevo" [ref=e55]:
+                - generic [ref=e56]: nuevo
+              - cell "media" [ref=e57]:
+                - generic [ref=e58]: media
+              - cell "Invalid Date" [ref=e59]
+              - cell [ref=e60]:
+                - button [ref=e61]:
+                  - img
+        - generic [ref=e62]:
+          - button "Anterior" [disabled]
+          - generic [ref=e63]: Página 1 de 1
+          - button "Siguiente" [disabled]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=e9] [cursor=pointer]:
+    - img [ref=e10]
+  - alert [ref=e64]

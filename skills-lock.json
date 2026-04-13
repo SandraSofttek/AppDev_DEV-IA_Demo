@@ -1,6 +1,11 @@
 {
   "version": 1,
   "skills": {
+    "nextjs-turbopack": {
+      "source": "affaan-m/everything-claude-code",
+      "sourceType": "github",
+      "computedHash": "cdcf2cd8bba77ef74d171a69f311350ed7290d66a6ffd451fd408ab875dd77f5"
+    },
     "pocketbase-best-practices": {
       "source": "greendesertsnow/pocketbase-skills",
       "sourceType": "github",

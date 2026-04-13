@@ -1,0 +1,514 @@
+[     156ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     181ms] [LOG] [Fast Refresh] done in 138ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     535ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     641ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1286ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[    1454ms] [LOG] [Fast Refresh] done in 276ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  732832ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  732885ms] [LOG] [Fast Refresh] done in 155ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  733046ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:3000/api/auth/me:0
+[  733121ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:3000/api/tickets/frldaw1pnbwwji6:0
+[  733143ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:3000/api/auth/me:0
+[  733184ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:3000/api/tickets/frldaw1pnbwwji6:0
+[  735960ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:3000/api/auth/me:0
+[  736010ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:3000/api/auth/me:0
+[  736094ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:3000/:0
+[  738544ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  738572ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  766529ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/api/tickets:0
+[ 1163775ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/api/tickets:0
+[ 1824346ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 1826126ms] [LOG] [Fast Refresh] done in 1882ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 1984749ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 1984841ms] [LOG] [Fast Refresh] done in 210ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 1997898ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 1997929ms] [LOG] [Fast Refresh] done in 137ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2040084ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2040112ms] [LOG] [Fast Refresh] done in 137ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2040313ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:3000/api/auth/me:0
+[ 2040386ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:3000/api/auth/me:0
+[ 2040439ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:3000/:0
+[ 2044246ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2044463ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2045151ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2045211ms] [ERROR] ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[ 2045317ms] [ERROR] ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[ 2045322ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2045424ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2046751ms] [ERROR] ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[ 2046809ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/api/tickets?page=1&perPage=10:0
+[ 2046810ms] [ERROR] Error fetching tickets: Error: Failed to fetch tickets
+    at fetchTickets (http://localhost:3000/_next/static/chunks/src_0e2l~yy._.js:1021:32) @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[ 2046856ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2046937ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/api/tickets?page=1&perPage=10:0
+[ 2046938ms] [ERROR] Error fetching tickets: Error: Failed to fetch tickets
+    at fetchTickets (http://localhost:3000/_next/static/chunks/src_0e2l~yy._.js:1021:32) @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[ 2047126ms] [ERROR] ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[ 2055560ms] [ERROR] ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[ 2055573ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2058331ms] [ERROR] ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:3272
+[ 2058333ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2058373ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/:0
+[ 2058656ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_react-dom_0bruynb._.js:15305
+[ 2058716ms] Error: ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed
+
+
+    at <unknown> (Error: ./src/app/api/tickets/route.ts:243:3)
+    at Object.getCompilationErrors (file://C:\Users\sandra.pineda\OneDrive - Softtek\Documents\GSD-Ejercicio\node_modules\next\dist\server\dev\hot-reloader-turbopack.js:1186:59)
+    at DevBundlerService.getCompilationError (file://C:\Users\sandra.pineda\OneDrive - Softtek\Documents\GSD-Ejercicio\node_modules\next\dist\server\lib\dev-bundler-service.js:44:55)
+    at DevServer.getCompilationError (file://C:\Users\sandra.pineda\OneDrive - Softtek\Documents\GSD-Ejercicio\node_modules\next\dist\server\dev\next-dev-server.js:719:42)
+    at DevServer.findPageComponents (file://C:\Users\sandra.pineda\OneDrive - Softtek\Documents\GSD-Ejercicio\node_modules\next\dist\server\dev\next-dev-server.js:689:43)
+    at async DevServer.renderErrorToResponseImpl (file://C:\Users\sandra.pineda\OneDrive - Softtek\Documents\GSD-Ejercicio\node_modules\next\dist\server\base-server.js:1745:26)
+[ 2058694ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 2058699ms] [ERROR] ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 2058815ms] [ERROR] ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 2058821ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 2089652ms] [ERROR] ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 2089688ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 2126424ms] [ERROR] ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 2126425ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 2138671ms] [ERROR] ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 2138731ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 2149102ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 2149105ms] [ERROR] ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 2152772ms] [ERROR] ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 2152773ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 2152831ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/:0
+[ 2152955ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_react-dom_0bruynb._.js:15305
+[ 2153019ms] Error: ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed
+
+
+    at <unknown> (Error: ./src/app/api/tickets/route.ts:243:3)
+    at Object.getCompilationErrors (file://C:\Users\sandra.pineda\OneDrive - Softtek\Documents\GSD-Ejercicio\node_modules\next\dist\server\dev\hot-reloader-turbopack.js:1186:59)
+    at DevBundlerService.getCompilationError (file://C:\Users\sandra.pineda\OneDrive - Softtek\Documents\GSD-Ejercicio\node_modules\next\dist\server\lib\dev-bundler-service.js:44:55)
+    at DevServer.getCompilationError (file://C:\Users\sandra.pineda\OneDrive - Softtek\Documents\GSD-Ejercicio\node_modules\next\dist\server\dev\next-dev-server.js:719:42)
+    at DevServer.findPageComponents (file://C:\Users\sandra.pineda\OneDrive - Softtek\Documents\GSD-Ejercicio\node_modules\next\dist\server\dev\next-dev-server.js:689:43)
+    at async DevServer.renderErrorToResponseImpl (file://C:\Users\sandra.pineda\OneDrive - Softtek\Documents\GSD-Ejercicio\node_modules\next\dist\server\base-server.js:1745:26)
+[ 2152988ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 2153044ms] [ERROR] ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 2153150ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 2153237ms] [ERROR] ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 2153254ms] [ERROR] ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 2153354ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 2189280ms] [ERROR] ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 2189332ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 2226586ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 2226607ms] [ERROR] ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 2248363ms] [ERROR] ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 2248404ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 2251109ms] [ERROR] ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 2251176ms] [ERROR] ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 2251210ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/:0
+[ 2251319ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_react-dom_0bruynb._.js:15305
+[ 2251354ms] Error: ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed
+
+
+    at <unknown> (Error: ./src/app/api/tickets/route.ts:243:3)
+    at Object.getCompilationErrors (file://C:\Users\sandra.pineda\OneDrive - Softtek\Documents\GSD-Ejercicio\node_modules\next\dist\server\dev\hot-reloader-turbopack.js:1186:59)
+    at DevBundlerService.getCompilationError (file://C:\Users\sandra.pineda\OneDrive - Softtek\Documents\GSD-Ejercicio\node_modules\next\dist\server\lib\dev-bundler-service.js:44:55)
+    at DevServer.getCompilationError (file://C:\Users\sandra.pineda\OneDrive - Softtek\Documents\GSD-Ejercicio\node_modules\next\dist\server\dev\next-dev-server.js:719:42)
+    at DevServer.findPageComponents (file://C:\Users\sandra.pineda\OneDrive - Softtek\Documents\GSD-Ejercicio\node_modules\next\dist\server\dev\next-dev-server.js:689:43)
+    at async DevServer.renderErrorToResponseImpl (file://C:\Users\sandra.pineda\OneDrive - Softtek\Documents\GSD-Ejercicio\node_modules\next\dist\server\base-server.js:1745:26)
+[ 2251357ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 2251407ms] [ERROR] ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 2251468ms] [ERROR] ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 2251498ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 2260952ms] [ERROR] ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 2260997ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 2270442ms] [ERROR] ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 2270502ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 2270634ms] [ERROR] ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 2270689ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 2323911ms] [ERROR] ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 2323967ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 2331407ms] [ERROR] ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 2331420ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 2331460ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/:0
+[ 2331606ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_react-dom_0bruynb._.js:15305
+[ 2331633ms] Error: ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed
+
+
+    at <unknown> (Error: ./src/app/api/tickets/route.ts:243:3)
+    at Object.getCompilationErrors (file://C:\Users\sandra.pineda\OneDrive - Softtek\Documents\GSD-Ejercicio\node_modules\next\dist\server\dev\hot-reloader-turbopack.js:1186:59)
+    at DevBundlerService.getCompilationError (file://C:\Users\sandra.pineda\OneDrive - Softtek\Documents\GSD-Ejercicio\node_modules\next\dist\server\lib\dev-bundler-service.js:44:55)
+    at DevServer.getCompilationError (file://C:\Users\sandra.pineda\OneDrive - Softtek\Documents\GSD-Ejercicio\node_modules\next\dist\server\dev\next-dev-server.js:719:42)
+    at DevServer.findPageComponents (file://C:\Users\sandra.pineda\OneDrive - Softtek\Documents\GSD-Ejercicio\node_modules\next\dist\server\dev\next-dev-server.js:689:43)
+    at async DevServer.renderErrorToResponseImpl (file://C:\Users\sandra.pineda\OneDrive - Softtek\Documents\GSD-Ejercicio\node_modules\next\dist\server\base-server.js:1745:26)
+[ 2331642ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 2331672ms] [ERROR] ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 2331737ms] [ERROR] ./src/app/api/tickets/route.ts:243:3
+Return statement is not allowed here
+  241 | const validCategories = ['Hardware', 'Software', 'Red', 'Otros'];
+  242 | if (!validCategories.includes(category)) {
+> 243 |   return NextResponse.json({ error: 'Categoría inválida' }, { status: 400 });
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  244 | }
+  245 |
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1945
+[ 2331770ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 2351606ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_0pe1dg-._.js:2342
+[ 2354995ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_0pe1dg-._.js:2342
+[ 2358377ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_0pe1dg-._.js:2342
+[ 2372840ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_0u_w_5s._.js:1226
+[ 2374326ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2374596ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2374881ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2374941ms] [LOG] [Fast Refresh] done in 177ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2375271ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2375455ms] [LOG] [Fast Refresh] done in 288ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2383531ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2383674ms] [LOG] [Fast Refresh] done in 250ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2383946ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2384180ms] [LOG] [Fast Refresh] done in 359ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2393351ms] [ERROR] Failed to load resource: the server responded with a status of 400 (Bad Request) @ http://localhost:3000/api/tickets:0
+[ 2797138ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2797547ms] [LOG] [Fast Refresh] done in 521ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2831654ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2831696ms] [LOG] [Fast Refresh] done in 148ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 2831725ms] [ERROR] Failed to load resource: the server responded with a status of 400 (Bad Request) @ http://localhost:3000/api/tickets:0
+[ 3036200ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:3000/api/tickets:0
+[ 3407932ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3408683ms] [LOG] [Fast Refresh] done in 833ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3423131ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3423537ms] [LOG] [Fast Refresh] done in 334ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3430496ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3430813ms] [LOG] [Fast Refresh] done in 393ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3528005ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3528161ms] [LOG] [Fast Refresh] done in 270ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3532546ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3532905ms] [LOG] [Fast Refresh] done in 463ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3582411ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3582655ms] [LOG] [Fast Refresh] done in 349ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3582856ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:3000/api/auth/me:0
+[ 3582928ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:3000/api/auth/me:0
+[ 3582974ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:3000/:0
+[ 3585284ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3585528ms] [LOG] [Fast Refresh] done in 344ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3585909ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3586175ms] [LOG] [Fast Refresh] done in 372ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3586642ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3586774ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3589179ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3589394ms] [LOG] [Fast Refresh] done in 316ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3598150ms] [ERROR] Failed to load resource: the server responded with a status of 400 (Bad Request) @ http://localhost:3000/api/tickets:0
+[ 3656629ms] [ERROR] Failed to load resource: the server responded with a status of 400 (Bad Request) @ http://localhost:3000/api/tickets:0
+[ 3731623ms] [ERROR] Failed to load resource: the server responded with a status of 400 (Bad Request) @ http://localhost:3000/api/tickets:0
+[ 3757712ms] [ERROR] Failed to load resource: the server responded with a status of 400 (Bad Request) @ http://localhost:3000/api/tickets:0
+[ 3803810ms] [ERROR] Failed to load resource: the server responded with a status of 400 (Bad Request) @ http://localhost:3000/api/tickets:0
+[ 3821074ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3821182ms] [LOG] [Fast Refresh] done in 218ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3821199ms] [ERROR] Failed to load resource: the server responded with a status of 400 (Bad Request) @ http://localhost:3000/api/tickets:0
+[ 3825480ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3825815ms] [LOG] [Fast Refresh] done in 447ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3826279ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3826351ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3837967ms] [ERROR] Failed to load resource: the server responded with a status of 400 (Bad Request) @ http://localhost:3000/api/tickets:0
+[ 3877549ms] [ERROR] Failed to load resource: the server responded with a status of 400 (Bad Request) @ http://localhost:3000/api/tickets:0
+[ 3965925ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3965932ms] [LOG] [Fast Refresh] done in 114ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3966174ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3966303ms] [LOG] [Fast Refresh] done in 230ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3968410ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 3968555ms] [LOG] [Fast Refresh] done in 257ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 4208409ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 4208463ms] [LOG] [Fast Refresh] done in 162ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 4212668ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[ 4212716ms] [LOG] [Fast Refresh] done in 161ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431

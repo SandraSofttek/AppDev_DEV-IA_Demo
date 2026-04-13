@@ -1,0 +1,36 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - heading "Mis Tickets" [level=1] [ref=e5]
+        - paragraph [ref=e6]: Bienvenido, Test User (cliente)
+      - button "Cerrar Sesión" [ref=e7]
+    - generic [ref=e8]:
+      - generic [ref=e9]:
+        - combobox [ref=e10]:
+          - 'option "Estado: Todos" [selected]'
+          - option "Nuevo"
+          - option "En Proceso"
+          - option "En Espera"
+          - option "Resuelto"
+          - option "Cerrado"
+        - combobox [ref=e11]:
+          - 'option "Prioridad: Todas" [selected]'
+          - option "Baja"
+          - option "Media"
+          - option "Alta"
+          - option "Crítica"
+        - combobox [ref=e12]:
+          - 'option "Categoría: Todas" [selected]'
+          - option "Hardware"
+          - option "Software"
+          - option "Red"
+          - option "Otro"
+        - textbox "Buscar por número..." [ref=e13]
+      - generic [ref=e14]:
+        - paragraph [ref=e15]: No tienes tickets
+        - button "Crear tu primer ticket" [ref=e16]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=e22] [cursor=pointer]:
+    - img [ref=e23]
+  - alert [ref=e26]

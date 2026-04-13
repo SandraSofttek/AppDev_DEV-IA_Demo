@@ -30,7 +30,7 @@ export async function GET(request: NextRequest) {
     if (user.role === 'cliente') {
       roleFilter = `client="${user.id}"`;
     } else if (user.role === 'agente') {
-      roleFilter = `assignedTo="${user.id}" || departmentId="${user.departmentId}"`;
+      roleFilter = `assignedTo="${user.id}" || department="${user.department}"`;
     }
 
     // Build search filter

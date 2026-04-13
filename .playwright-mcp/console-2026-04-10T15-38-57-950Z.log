@@ -1,0 +1,13 @@
+[     390ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://127.0.0.1:8090/api/collections/_superusers/auth-refresh:0
+[     409ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://127.0.0.1:8090/api/settings:0
+[     413ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://127.0.0.1:8090/api/collections?page=1&perPage=1000&skipTotal=1:0
+[     416ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://127.0.0.1:8090/api/collections/meta/scaffolds:0
+[     444ms] [WARNING] Failed to refresh the existing auth token: ClientResponseError 401: The request requires valid record authorization token.
+    at http://127.0.0.1:8090/_/assets/index-CWGqJiyp.js:13:56796 @ http://127.0.0.1:8090/_/assets/index-CWGqJiyp.js:12
+[     451ms] [WARNING] Failed to load app settings. ClientResponseError 401: The request requires valid record authorization token.
+    at http://127.0.0.1:8090/_/assets/index-CWGqJiyp.js:13:56796
+    at async d (http://127.0.0.1:8090/_/assets/index-CWGqJiyp.js:231:11500) @ http://127.0.0.1:8090/_/assets/index-CWGqJiyp.js:230
+[     611ms] [INFO] Autofocus processing was blocked because a document already has a focused element. @ http://127.0.0.1:8090/_/#/login:0
+[     692ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://127.0.0.1:8090/_/#/login:0
+[   33254ms] [ERROR] Failed to load resource: the server responded with a status of 400 (Bad Request) @ http://127.0.0.1:8090/api/collections/_superusers/auth-with-password:0
+[   43153ms] [ERROR] Failed to load resource: the server responded with a status of 400 (Bad Request) @ http://127.0.0.1:8090/api/collections/_superusers/auth-with-password:0

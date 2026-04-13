@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -8,6 +9,11 @@ import { Textarea } from '@/components/ui/textarea';
 interface TicketDetailProps {
   ticketId: string;
   onClose?: () => void;
+}
+
+interface Attachment {
+  filename: string;
+  url: string;
 }
 
 interface Ticket {
@@ -20,9 +26,11 @@ interface Ticket {
   category: string;
   createdAt: string;
   updatedAt: string;
+  departmentName?: string;
+  attachments?: Attachment[];
   expand?: {
-    department?: { name: string };
     client?: { firstName: string; lastName: string; email: string };
+    createdBy?: { firstName: string; lastName: string };
     assignedTo?: { firstName: string; lastName: string };
   };
 }
@@ -39,12 +47,12 @@ interface Comment {
 
 interface History {
   id: string;
-  action: string;
+  fieldChanged: string;
   oldValue: string;
   newValue: string;
   createdAt: string;
   expand?: {
-    user?: { firstName: string; lastName: string };
+    changedBy?: { firstName: string; lastName: string };
   };
 }
 
@@ -65,6 +73,7 @@ const priorityColors: Record<string, string> = {
 };
 
 export function TicketDetail({ ticketId, onClose }: TicketDetailProps) {
+  const router = useRouter();
   const [ticket, setTicket] = useState<Ticket | null>(null);
   const [comments, setComments] = useState<Comment[]>([]);
   const [history, setHistory] = useState<History[]>([]);
@@ -72,15 +81,51 @@ export function TicketDetail({ ticketId, onClose }: TicketDetailProps) {
   const [newComment, setNewComment] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [showInternal, setShowInternal] = useState(false);
+  const [isInternalComment, setIsInternalComment] = useState(false);
+  const [userRole, setUserRole] = useState<string>('');
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     fetchTicketDetails();
+    fetchUserRole();
   }, [ticketId]);
+
+  const fetchUserRole = async () => {
+    try {
+      const res = await fetch('/api/auth/me', { credentials: 'include' });
+      if (res.ok) {
+        const data = await res.json();
+        setUserRole(data.user?.role || data.role || '');
+      }
+    } catch (error) {
+      console.error('Error fetching user role:', error);
+    }
+  };
+
+  const handleDeleteTicket = async () => {
+    setDeleting(true);
+    try {
+      const res = await fetch(`/api/tickets/${ticketId}`, {
+        method: 'DELETE',
+      });
+      if (res.ok) {
+        if (onClose) {
+          onClose();
+        } else {
+          router.push('/');
+        }
+      }
+    } catch (error) {
+      console.error('Error deleting ticket:', error);
+    } finally {
+      setDeleting(false);
+    }
+  };
 
   const fetchTicketDetails = async () => {
     setLoading(true);
     try {
-      const res = await fetch(`/api/tickets/${ticketId}`);
+      const res = await fetch(`/api/tickets/${ticketId}`, { credentials: 'include' });
       if (res.ok) {
         const data = await res.json();
         setTicket(data);
@@ -102,7 +147,8 @@ export function TicketDetail({ ticketId, onClose }: TicketDetailProps) {
       const res = await fetch(`/api/tickets/${ticketId}/comments`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ content: newComment }),
+        credentials: 'include',
+        body: JSON.stringify({ content: newComment, isInternal: isInternalComment }),
       });
 
       if (res.ok) {
@@ -117,7 +163,10 @@ export function TicketDetail({ ticketId, onClose }: TicketDetailProps) {
   };
 
   const formatDate = (dateStr: string) => {
-    return new Date(dateStr).toLocaleDateString('es-ES', {
+    if (!dateStr) return 'Fecha no disponible';
+    const date = new Date(dateStr);
+    if (isNaN(date.getTime())) return 'Fecha no válida';
+    return date.toLocaleDateString('es-ES', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -125,6 +174,9 @@ export function TicketDetail({ ticketId, onClose }: TicketDetailProps) {
       minute: '2-digit',
     });
   };
+
+  const canDelete = userRole === 'agente' || userRole === 'supervisor' ||
+    (userRole === 'cliente' && ticket?.status === 'nuevo');
 
   if (loading) {
     return <div className="p-4">Cargando...</div>;
@@ -146,11 +198,26 @@ export function TicketDetail({ ticketId, onClose }: TicketDetailProps) {
           <h2 className="text-2xl font-bold">{ticket.title}</h2>
           <p className="text-gray-500">{ticket.ticketNumber}</p>
         </div>
-        {onClose && (
-          <Button variant="outline" onClick={onClose}>
-            Cerrar
-          </Button>
-        )}
+        <div className="flex gap-2">
+          {onClose && (
+            <Button variant="outline" onClick={onClose}>
+              Cerrar
+            </Button>
+          )}
+          {canDelete && (
+            <Button 
+              variant="destructive" 
+              disabled={deleting}
+              onClick={() => {
+                if (window.confirm('¿Estás seguro de eliminar este ticket? Esta acción no se puede deshacer.')) {
+                  handleDeleteTicket();
+                }
+              }}
+            >
+              {deleting ? 'Eliminando...' : 'Eliminar'}
+            </Button>
+          )}
+        </div>
       </div>
 
       {/* Status and Priority */}
@@ -179,15 +246,47 @@ export function TicketDetail({ ticketId, onClose }: TicketDetailProps) {
         <p className="whitespace-pre-wrap">{ticket.description}</p>
       </div>
 
+      {/* Attachments */}
+      {ticket.attachments && ticket.attachments.length > 0 && (
+        <div>
+          <h3 className="font-semibold mb-2">Archivos Adjuntos</h3>
+          <div className="space-y-2">
+            {ticket.attachments.map((attachment) => (
+              <div key={attachment.filename} className="flex items-center gap-2 p-2 border rounded hover:bg-gray-50">
+                <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
+                </svg>
+                <a
+                  href={attachment.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-600 hover:underline text-sm"
+                >
+                  {attachment.filename}
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* No attachments message */}
+      {(!ticket.attachments || ticket.attachments.length === 0) && (
+        <div>
+          <h3 className="font-semibold mb-2">Archivos Adjuntos</h3>
+          <p className="text-gray-500 text-sm">Sin archivos adjuntos</p>
+        </div>
+      )}
+
       {/* Details */}
       <div className="grid grid-cols-2 gap-4 text-sm">
         <div>
           <span className="text-gray-500">Departamento: </span>
-          <span>{ticket.expand?.department?.name}</span>
+          <span>{ticket.departmentName || 'No asignado'}</span>
         </div>
         <div>
           <span className="text-gray-500">Cliente: </span>
-          <span>{ticket.expand?.client?.firstName} {ticket.expand?.client?.lastName}</span>
+          <span>{ticket.expand?.createdBy?.firstName} {ticket.expand?.createdBy?.lastName}</span>
         </div>
         {ticket.expand?.assignedTo && (
           <div>
@@ -213,6 +312,16 @@ export function TicketDetail({ ticketId, onClose }: TicketDetailProps) {
             placeholder="Agregar un comentario..."
             rows={3}
           />
+          {(userRole === 'agente' || userRole === 'supervisor') && (
+            <label className="flex items-center gap-2 text-sm mt-2">
+              <input
+                type="checkbox"
+                checked={isInternalComment}
+                onChange={(e) => setIsInternalComment(e.target.checked)}
+              />
+              Comentario interno (no visible para el cliente)
+            </label>
+          )}
           <Button 
             onClick={handleAddComment} 
             disabled={submitting || !newComment.trim()}
@@ -264,7 +373,7 @@ export function TicketDetail({ ticketId, onClose }: TicketDetailProps) {
       {/* History */}
       <div>
         <h3 className="font-semibold mb-4">Historial de Cambios</h3>
-        
+
         {history.length === 0 ? (
           <p className="text-gray-500">No hay cambios registrados</p>
         ) : (
@@ -272,15 +381,15 @@ export function TicketDetail({ ticketId, onClose }: TicketDetailProps) {
             {history.map((item) => (
               <div key={item.id} className="text-sm border-l-2 border-gray-200 pl-4">
                 <div className="font-medium">
-                  {item.action === 'estado_changed' && 'Cambio de estado'}
-                  {item.action === 'priority_changed' && 'Cambio de prioridad'}
-                  {item.action === 'assigned' && 'Asignación'}
+                  {item.fieldChanged === 'status' && 'Cambio de estado'}
+                  {item.fieldChanged === 'priority' && 'Cambio de prioridad'}
+                  {item.fieldChanged === 'assignedTo' && 'Asignación'}
                 </div>
                 <p className="text-gray-600">
-                  {item.oldValue || '(ninguno)'} → {item.newValue}
+                  {item.oldValue || '(ninguno)'} → <strong>{item.newValue}</strong>
                 </p>
                 <p className="text-xs text-gray-400">
-                  {item.expand?.user?.firstName} {item.expand?.user?.lastName} - {formatDate(item.createdAt)}
+                  {item.expand?.changedBy?.firstName} {item.expand?.changedBy?.lastName} • {formatDate(item.createdAt)}
                 </p>
               </div>
             ))}

@@ -1,0 +1,48 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - link "Volver" [ref=e4] [cursor=pointer]:
+        - /url: /
+        - img [ref=e5]
+        - text: Volver
+      - link "Mi Lista" [ref=e7] [cursor=pointer]:
+        - /url: /
+        - img [ref=e8]
+        - text: Mi Lista
+    - generic [ref=e9]:
+      - generic [ref=e20]:
+        - heading "Test department fix" [level=2] [ref=e21]
+        - paragraph [ref=e22]: TKT-2026-00001
+      - generic [ref=e23]:
+        - generic [ref=e24]:
+          - text: "Estado:"
+          - generic [ref=e25]: nuevo
+        - generic [ref=e26]:
+          - text: "Prioridad:"
+          - generic [ref=e27]: media
+        - generic [ref=e28]: "Categoría: software"
+      - generic [ref=e29]:
+        - heading "Descripción" [level=3] [ref=e30]
+        - paragraph [ref=e31]: Testing that department is saved correctly
+      - generic [ref=e32]:
+        - generic [ref=e33]: "Departamento: Software"
+        - generic [ref=e34]:
+          - text: "Cliente:"
+          - generic [ref=e35]: Test User
+        - generic [ref=e36]: "Creado: 10 abr 2026, 09:56"
+      - generic [ref=e37]:
+        - heading "Comentarios" [level=3] [ref=e38]
+        - generic [ref=e39]:
+          - textbox "Agregar un comentario..." [ref=e40]
+          - button "Enviar Comentario" [disabled]
+        - generic [ref=e42]:
+          - checkbox "Ver comentarios internos" [ref=e43]
+          - text: Ver comentarios internos
+        - paragraph [ref=e44]: No hay comentarios
+      - generic [ref=e45]:
+        - heading "Historial de Cambios" [level=3] [ref=e46]
+        - paragraph [ref=e47]: No hay cambios registrados
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=e15] [cursor=pointer]:
+    - img [ref=e16]
+  - alert [ref=e48]

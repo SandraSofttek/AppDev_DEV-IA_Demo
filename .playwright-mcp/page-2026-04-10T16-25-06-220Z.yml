@@ -1,0 +1,16 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e87]:
+    - generic [ref=e88]:
+      - link "Volver" [ref=e89] [cursor=pointer]:
+        - /url: /
+        - img [ref=e90]
+        - text: Volver
+      - link "Mi Lista" [ref=e92] [cursor=pointer]:
+        - /url: /
+        - img [ref=e93]
+        - text: Mi Lista
+    - generic [ref=e94]: Ticket no encontrado
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=e42] [cursor=pointer]:
+    - img [ref=e43]
+  - alert [ref=e46]

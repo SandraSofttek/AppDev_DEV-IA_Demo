@@ -58,20 +58,27 @@ export async function POST(request: Request) {
       // Username is available
     }
 
-    // Hash password
-    const passwordHash = await hashPassword(password);
-
-    // Create user
-    const user = await pb.collection('users').create({
-      email,
-      username,
-      firstName,
-      lastName,
-      password: passwordHash,
-      passwordConfirm: passwordHash,
-      role: 'cliente', // Default role
-      active: true,
-    });
+    // Create user - pass raw password to PocketBase (it handles hashing internally)
+    let user;
+    try {
+      user = await pb.collection('users').create({
+        email,
+        username,
+        firstName,
+        lastName,
+        password, // PocketBase will hash this
+        passwordConfirm: password,
+        role: 'cliente', // Default role
+        active: true,
+      });
+    } catch (createError) {
+      const errorMsg = createError instanceof Error ? createError.message : String(createError);
+      console.error('User creation error:', errorMsg);
+      return NextResponse.json(
+        { error: 'Error al crear usuario', details: errorMsg },
+        { status: 500 }
+      );
+    }
 
     // Generate JWT token
     const token = await generateToken({

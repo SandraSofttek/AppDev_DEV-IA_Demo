@@ -1,0 +1,32 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - heading "Mis Tickets" [level=1] [ref=e5]
+        - paragraph [ref=e6]: Bienvenido, Usuario Prueba (cliente)
+      - button "Cerrar Sesión" [ref=e7]
+    - generic [ref=e9]:
+      - combobox [ref=e10]:
+        - 'option "Estado: Todos" [selected]'
+        - option "Nuevo"
+        - option "En Proceso"
+        - option "En Espera"
+        - option "Resuelto"
+        - option "Cerrado"
+      - combobox [ref=e11]:
+        - 'option "Prioridad: Todas" [selected]'
+        - option "Baja"
+        - option "Media"
+        - option "Alta"
+        - option "Crítica"
+      - combobox [ref=e12]:
+        - 'option "Categoría: Todas" [selected]'
+        - option "Hardware"
+        - option "Software"
+        - option "Red"
+        - option "Otro"
+      - textbox "Buscar por número..." [ref=e13]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=e24] [cursor=pointer]:
+    - img [ref=e25]
+  - alert [ref=e28]

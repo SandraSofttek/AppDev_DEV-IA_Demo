@@ -25,7 +25,6 @@ export interface User {
   lastName: string;
   role: 'cliente' | 'agente' | 'supervisor';
   department?: string;
-  departmentId?: string;
   active: boolean;
   createdAt: string;
   updatedAt: string;
@@ -36,28 +35,22 @@ export interface Ticket {
   ticketNumber: string;
   title: string;
   description: string;
-  category: 'hardware' | 'software' | 'red' | 'otro';
+  category: 'hardware' | 'software' | 'red' | 'otros';
   priority: 'baja' | 'media' | 'alta' | 'critica';
   status: 'nuevo' | 'en_proceso' | 'en_espera' | 'resuelto' | 'reabierto' | 'cerrado';
   department: string;
-  departmentId: string;
   client: string;
-  clientId: string;
   assignedTo?: string;
-  assignedToId?: string;
   createdAt: string;
   updatedAt: string;
-  closedAt?: string;
 }
 
 export interface Comment {
   id: string;
-  ticket: string;
   ticketId: string;
-  author: string;
   authorId: string;
   content: string;
-  esInterno: boolean;
+  isInternal: boolean;
   createdAt: string;
 }
 

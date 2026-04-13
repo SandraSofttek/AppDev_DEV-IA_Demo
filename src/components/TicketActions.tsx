@@ -42,9 +42,11 @@ interface Ticket {
 
 interface Agent {
   id: string;
-  firstName: string;
-  lastName: string;
-  email: string;
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  first_name?: string;
+  last_name?: string;
 }
 
 interface TicketActionsProps {
@@ -57,11 +59,11 @@ interface TicketActionsProps {
 }
 
 const validTransitions: Record<string, string[]> = {
-  nuevo: ['en_proceso', 'cerrado'],
-  en_proceso: ['nuevo', 'en_espera', 'resuelto'],
-  en_espera: ['en_proceso', 'resuelto'],
+  nuevo: ['en_proceso'],
+  en_proceso: ['en_espera', 'resuelto'],
+  en_espera: ['en_proceso'],
   resuelto: ['cerrado', 'reabierto'],
-  reabierto: ['en_proceso', 'resuelto', 'cerrado'],
+  reabierto: ['en_proceso'],
   cerrado: [],
 };
 
@@ -95,13 +97,18 @@ export function TicketActions({
   const fetchAgents = async () => {
     setLoadingAgents(true);
     try {
-      const res = await fetch('/api/agents');
+      const res = await fetch('/api/agents', { credentials: 'include' });
       if (res.ok) {
         const data = await res.json();
-        // Filter out current agent and non-agents
-        const filteredAgents = (data.items || data || []).filter(
-          (agent: Agent) => agent.id !== ticket.assignedTo
-        );
+        const agentsList = data.items || data || [];
+        const filteredAgents = agentsList
+          .filter((agent: Agent) => agent.id !== ticket.assignedTo)
+          .map((agent: Agent) => ({
+            id: agent.id,
+            firstName: agent.firstName || agent.first_name || '',
+            lastName: agent.lastName || agent.last_name || '',
+            email: agent.email || '',
+          }));
         setAgents(filteredAgents);
       }
     } catch (error) {
@@ -258,7 +265,9 @@ export function TicketActions({
                 onValueChange={(value) => setSelectedAgentId(value || '')}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Seleccionar agente" />
+                  <SelectValue placeholder="Seleccionar agente">
+                    {selectedAgentId ? agents.find(a => a.id === selectedAgentId)?.firstName + ' ' + agents.find(a => a.id === selectedAgentId)?.lastName : 'Seleccionar agente'}
+                  </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   {agents.map((agent) => (

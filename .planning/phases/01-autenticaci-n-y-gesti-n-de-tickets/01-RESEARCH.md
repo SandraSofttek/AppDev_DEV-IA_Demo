@@ -37,7 +37,7 @@ Extend system auth collection:
 - `ticket_number` (text, unique, auto-generated)
 - `status` (select): nuevo, en_proceso, pendiente, resuelto, cerrado
 - `priority` (select): baja, media, alta, critica
-- `category` (select): hardware, software, red, otro
+- `category` (select): hardware, software, red, otros
 - `department` (relation to departments)
 - `client` (relation to users, filter by role=cliente)
 - `agent` (relation to users, filter by role=agente, nullable)

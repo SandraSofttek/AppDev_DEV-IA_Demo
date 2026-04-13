@@ -1,0 +1,47 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - link "Volver" [ref=e4] [cursor=pointer]:
+      - /url: /
+      - img [ref=e5]
+      - text: Volver
+    - heading "Crear Nuevo Ticket" [level=1] [ref=e7]
+    - generic [ref=e8]:
+      - generic [ref=e9]:
+        - generic [ref=e10]: Título *
+        - textbox "Título *" [ref=e11]:
+          - /placeholder: Título del ticket (máximo 200 caracteres)
+          - text: Problema de software test
+        - paragraph [ref=e12]: 25/200
+      - generic [ref=e13]:
+        - generic [ref=e14]: Descripción *
+        - textbox "Descripción *" [ref=e15]:
+          - /placeholder: Describe el problema detalladamente...
+          - text: Este es un ticket de prueba
+      - generic [ref=e16]:
+        - generic [ref=e17]:
+          - generic [ref=e18]: Categoría *
+          - combobox [ref=e19]:
+            - generic [ref=e20]: software
+            - img: ▼
+          - textbox [ref=e21]: software
+        - generic [ref=e22]:
+          - generic [ref=e23]: Prioridad *
+          - combobox [active] [ref=e24]:
+            - generic [ref=e25]: alta
+            - img: ▼
+          - textbox [ref=e26]: alta
+      - generic [ref=e27]:
+        - generic [ref=e28]: Departamento *
+        - combobox [ref=e29]:
+          - generic [ref=e30]: Selecciona un departamento
+          - img: ▼
+        - textbox [ref=e31]
+      - generic [ref=e32]:
+        - generic [ref=e33]: Archivos adjuntos
+        - button "Archivos adjuntos" [ref=e34]
+        - paragraph [ref=e35]: "Máximo 3 archivos, 5MB cada uno. Tipos: PNG, JPEG, PDF, ZIP"
+      - button "Crear Ticket" [ref=e36]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=e42] [cursor=pointer]:
+    - img [ref=e43]
+  - alert [ref=e46]

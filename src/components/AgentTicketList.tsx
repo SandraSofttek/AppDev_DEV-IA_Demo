@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { 
   Table, 
@@ -13,14 +14,6 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { 
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 import { TicketActions } from './TicketActions';
 
 interface Ticket {
@@ -61,56 +54,91 @@ const priorityColors: Record<string, string> = {
 };
 
 const validTransitions: Record<string, string[]> = {
-  nuevo: ['en_proceso', 'cerrado'],
-  en_proceso: ['nuevo', 'en_espera', 'resuelto'],
-  en_espera: ['en_proceso', 'resuelto'],
+  nuevo: ['en_proceso'],
+  en_proceso: ['en_espera', 'resuelto'],
+  en_espera: ['en_proceso'],
   resuelto: ['cerrado', 'reabierto'],
-  reabierto: ['en_proceso', 'resuelto', 'cerrado'],
+  reabierto: ['en_proceso'],
   cerrado: [],
 };
 
 export function AgentTicketList({ onSelectTicket }: AgentTicketListProps) {
+  const router = useRouter();
   const [tickets, setTickets] = useState<Ticket[]>([]);
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [activeTab, setActiveTab] = useState('assigned');
   const [filters, setFilters] = useState({
+    status: '' as string,
     priority: '' as string,
     category: '' as string,
+    search: '' as string,
     assignedAgent: '' as string,
   });
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [refreshTrigger, setRefreshTrigger] = useState(0);
+  const [isInitialLoad, setIsInitialLoad] = useState(true);
+  const searchTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Debounce search input (300ms)
+  const handleSearchChange = (value: string) => {
+    setFilters(prev => ({ ...prev, search: value }));
+    if (searchTimerRef.current) clearTimeout(searchTimerRef.current);
+    searchTimerRef.current = setTimeout(() => {
+      setDebouncedSearch(value);
+    }, 300);
+  };
+
+  const refreshTickets = () => {
+    setRefreshTrigger(prev => prev + 1);
+  };
 
   useEffect(() => {
-    fetchTickets();
-  }, [page, activeTab, filters]);
-
-  const fetchTickets = async () => {
-    setLoading(true);
-    try {
-      const params = new URLSearchParams();
-      params.set('page', page.toString());
-      params.set('perPage', '10');
-      params.set('view', activeTab);
-      
-      if (filters.priority) params.set('priority', filters.priority);
-      if (filters.category) params.set('category', filters.category);
-      if (filters.assignedAgent) params.set('assignedTo', filters.assignedAgent);
-
-      const res = await fetch(`/api/tickets?${params}`);
-      const data = await res.json();
-      
-      if (data.items) {
-        setTickets(data.items);
-        setTotalPages(Math.ceil(data.totalItems / 10));
+    let cancelled = false;
+    
+    async function fetchTickets() {
+      // Only show skeleton on initial load, not on filter changes
+      if (isInitialLoad) {
+        setLoading(true);
       }
-    } catch (error) {
-      console.error('Error fetching tickets:', error);
-      toast.error('No se pudieron cargar los tickets');
-    } finally {
-      setLoading(false);
+
+      try {
+        const params = new URLSearchParams();
+        params.set('page', page.toString());
+        params.set('perPage', '10');
+        params.set('view', activeTab);
+
+        if (filters.status) params.set('status', filters.status);
+        if (filters.priority) params.set('priority', filters.priority);
+        if (filters.category) params.set('category', filters.category);
+        if (debouncedSearch) params.set('search', debouncedSearch);
+        if (filters.assignedAgent) params.set('assignedTo', filters.assignedAgent);
+
+        const res = await fetch(`/api/tickets?${params}`, { credentials: 'include' });
+        if (!res.ok) throw new Error('Failed to fetch tickets');
+
+        const data = await res.json();
+
+        if (!cancelled && data.items) {
+          setTickets(data.items);
+          setTotalPages(Math.ceil(data.totalItems / 10));
+        }
+      } catch (error) {
+        console.error('Error fetching tickets:', error);
+        if (!cancelled) toast.error('No se pudieron cargar los tickets');
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+          setIsInitialLoad(false);
+        }
+      }
     }
-  };
+    
+    fetchTickets();
+    
+    return () => { cancelled = true; };
+  }, [page, activeTab, filters.status, filters.priority, filters.category, debouncedSearch, refreshTrigger]);
 
   const handleTakeTicket = async (ticketId: string) => {
     try {
@@ -127,7 +155,7 @@ export function AgentTicketList({ onSelectTicket }: AgentTicketListProps) {
         description: 'El ticket ha sido asignado exitosamente',
       });
       
-      fetchTickets();
+      refreshTickets();
     } catch (error) {
       toast.error('Error', {
         description: error instanceof Error ? error.message : 'Error al tomar ticket',
@@ -140,6 +168,7 @@ export function AgentTicketList({ onSelectTicket }: AgentTicketListProps) {
       const res = await fetch(`/api/tickets/${ticketId}/transition`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
         body: JSON.stringify({ new_status: newStatus }),
       });
       
@@ -152,10 +181,62 @@ export function AgentTicketList({ onSelectTicket }: AgentTicketListProps) {
         description: `El ticket ahora está en "${newStatus.replace('_', ' ')}"`,
       });
       
-      fetchTickets();
+      refreshTickets();
     } catch (error) {
       toast.error('Error', {
         description: error instanceof Error ? error.message : 'Error al cambiar estado',
+      });
+    }
+  };
+
+  const handleReassign = async (ticketId: string, newAgentId: string) => {
+    try {
+      const res = await fetch(`/api/tickets/${ticketId}/reassign`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ new_agent_id: newAgentId }),
+      });
+      
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.error || 'Error al reasignar ticket');
+      }
+
+      toast.success('Ticket reasignado', {
+        description: 'El ticket ha sido reasignado exitosamente',
+      });
+      
+      refreshTickets();
+    } catch (error) {
+      toast.error('Error', {
+        description: error instanceof Error ? error.message : 'Error al reasignar ticket',
+      });
+    }
+  };
+
+  const handlePriorityChange = async (ticketId: string, newPriority: string) => {
+    try {
+      const res = await fetch(`/api/tickets/${ticketId}/priority`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ priority: newPriority }),
+      });
+      
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.error || 'Error al cambiar prioridad');
+      }
+
+      toast.success('Prioridad actualizada', {
+        description: `La prioridad del ticket ahora es "${newPriority}"`,
+      });
+      
+      refreshTickets();
+    } catch (error) {
+      toast.error('Error', {
+        description: error instanceof Error ? error.message : 'Error al cambiar prioridad',
       });
     }
   };
@@ -173,9 +254,7 @@ export function AgentTicketList({ onSelectTicket }: AgentTicketListProps) {
   };
 
   const handleRowClick = (ticket: Ticket) => {
-    if (onSelectTicket) {
-      onSelectTicket(ticket);
-    }
+    router.push(`/tickets/${ticket.id}`);
   };
 
   if (loading) {
@@ -192,48 +271,93 @@ export function AgentTicketList({ onSelectTicket }: AgentTicketListProps) {
 
   return (
     <div className="space-y-4">
+      {/* Create button */}
+      <div className="flex justify-end">
+        <Button onClick={() => router.push('/tickets/new')}>
+          Crear Nuevo Ticket
+        </Button>
+      </div>
+
       {/* Tabs */}
-      <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList>
-          <TabsTrigger value="assigned">Mis Tickets</TabsTrigger>
-          <TabsTrigger value="department">Departamento</TabsTrigger>
-          <TabsTrigger value="all">Todos</TabsTrigger>
-        </TabsList>
+      <div className="flex gap-2 border-b pb-2">
+        <button
+          onClick={() => setActiveTab('assigned')}
+          className={`px-4 py-2 text-sm font-medium rounded-md transition-colors ${
+            activeTab === 'assigned'
+              ? 'bg-blue-600 text-white'
+              : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+          }`}
+        >
+          Mis Tickets
+        </button>
+        <button
+          onClick={() => setActiveTab('department')}
+          className={`px-4 py-2 text-sm font-medium rounded-md transition-colors ${
+            activeTab === 'department'
+              ? 'bg-blue-600 text-white'
+              : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+          }`}
+        >
+          Departamento
+        </button>
+        <button
+          onClick={() => setActiveTab('all')}
+          className={`px-4 py-2 text-sm font-medium rounded-md transition-colors ${
+            activeTab === 'all'
+              ? 'bg-blue-600 text-white'
+              : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+          }`}
+        >
+          Todos
+        </button>
+      </div>
 
-        <TabsContent value={activeTab}>
-          {/* Filters */}
-          <div className="flex gap-4 flex-wrap mb-4">
-            <Select
-              value={filters.priority || ''}
-              onValueChange={(value) => setFilters({ ...filters, priority: value || '' })}
+      {/* Filters */}
+      <div className="flex gap-2 flex-wrap border p-3 rounded-lg bg-gray-50">
+            <select
+              className="border rounded px-3 py-2 min-w-[140px]"
+              value={filters.status}
+              onChange={(e) => setFilters({ ...filters, status: e.target.value })}
             >
-              <SelectTrigger className="w-[150px]">
-                <SelectValue placeholder="Prioridad" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="">Todas</SelectItem>
-                <SelectItem value="baja">Baja</SelectItem>
-                <SelectItem value="media">Media</SelectItem>
-                <SelectItem value="alta">Alta</SelectItem>
-                <SelectItem value="critica">Crítica</SelectItem>
-              </SelectContent>
-            </Select>
+              <option value="">Estado: Todos</option>
+              <option value="nuevo">Nuevo</option>
+              <option value="en_proceso">En Proceso</option>
+              <option value="en_espera">En Espera</option>
+              <option value="resuelto">Resuelto</option>
+              <option value="cerrado">Cerrado</option>
+            </select>
 
-            <Select
-              value={filters.category || ''}
-              onValueChange={(value) => setFilters({ ...filters, category: value || '' })}
+            <select
+              className="border rounded px-3 py-2 min-w-[140px]"
+              value={filters.priority}
+              onChange={(e) => setFilters({ ...filters, priority: e.target.value })}
             >
-              <SelectTrigger className="w-[150px]">
-                <SelectValue placeholder="Categoría" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="">Todas</SelectItem>
-                <SelectItem value="hardware">Hardware</SelectItem>
-                <SelectItem value="software">Software</SelectItem>
-                <SelectItem value="red">Red</SelectItem>
-                <SelectItem value="otro">Otro</SelectItem>
-              </SelectContent>
-            </Select>
+              <option value="">Prioridad: Todas</option>
+              <option value="baja">Baja</option>
+              <option value="media">Media</option>
+              <option value="alta">Alta</option>
+              <option value="critica">Crítica</option>
+            </select>
+
+            <select
+              className="border rounded px-3 py-2 min-w-[140px]"
+              value={filters.category}
+              onChange={(e) => setFilters({ ...filters, category: e.target.value })}
+            >
+              <option value="">Categoría: Todas</option>
+              <option value="hardware">Hardware</option>
+              <option value="software">Software</option>
+              <option value="red">Red</option>
+              <option value="otros">Otros</option>
+            </select>
+
+            <input
+              type="text"
+              placeholder="Buscar por número..."
+              className="border rounded px-3 py-2 flex-1 min-w-[150px]"
+              value={filters.search}
+              onChange={(e) => handleSearchChange(e.target.value)}
+            />
           </div>
 
           {tickets.length === 0 ? (
@@ -272,8 +396,8 @@ export function AgentTicketList({ onSelectTicket }: AgentTicketListProps) {
                       >
                         <TableCell className="font-medium">{ticket.ticketNumber}</TableCell>
                         <TableCell>
-                          {ticket.expand?.client 
-                            ? `${ticket.expand.client.firstName} ${ticket.expand.client.lastName}`
+                          {ticket.expand?.createdBy
+                            ? `${ticket.expand.createdBy.firstName} ${ticket.expand.createdBy.lastName}`
                             : '-'}
                         </TableCell>
                         <TableCell>{ticket.title}</TableCell>
@@ -300,7 +424,9 @@ export function AgentTicketList({ onSelectTicket }: AgentTicketListProps) {
                             ticket={ticket}
                             onTakeTicket={handleTakeTicket}
                             onStatusChange={handleStatusChange}
-                            onRefresh={fetchTickets}
+                            onReassign={handleReassign}
+                            onPriorityChange={handlePriorityChange}
+                            onRefresh={refreshTickets}
                           />
                         </TableCell>
                       </TableRow>
@@ -331,8 +457,6 @@ export function AgentTicketList({ onSelectTicket }: AgentTicketListProps) {
               </div>
             </>
           )}
-        </TabsContent>
-      </Tabs>
     </div>
   );
 }

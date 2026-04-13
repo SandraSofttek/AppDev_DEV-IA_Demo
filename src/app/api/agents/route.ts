@@ -22,16 +22,16 @@ export async function GET(request: NextRequest) {
     }
 
     const { searchParams } = new URL(request.url);
-    const departmentId = searchParams.get('department_id');
+    const department = searchParams.get('department');
 
     // Build filter - only agents in the same department
     let filter = `role="agente" && active=true`;
-    
-    if (departmentId) {
-      filter += ` && departmentId="${departmentId}"`;
-    } else if (user.departmentId) {
+
+    if (department) {
+      filter += ` && department="${department}"`;
+    } else if (user.department) {
       // If no department specified, use current user's department
-      filter += ` && departmentId="${user.departmentId}"`;
+      filter += ` && department="${user.department}"`;
     }
 
     const agents = await pb.collection('users').getList(1, 100, {

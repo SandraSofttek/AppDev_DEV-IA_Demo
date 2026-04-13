@@ -1,0 +1,47 @@
+- generic [ref=e1]:
+  - generic [ref=e27]:
+    - link "Volver" [ref=e29] [cursor=pointer]:
+      - /url: /
+      - img [ref=e30]
+      - text: Volver
+    - heading "Crear Nuevo Ticket" [level=1] [ref=e32]
+    - generic [ref=e33]:
+      - generic [ref=e34]:
+        - generic [ref=e35]: Título *
+        - textbox "Título *" [ref=e36]:
+          - /placeholder: Título del ticket (máximo 200 caracteres)
+          - text: Test ticket from playwright
+        - paragraph [ref=e37]: 27/200
+      - generic [ref=e38]:
+        - generic [ref=e39]: Descripción *
+        - textbox "Descripción *" [ref=e40]:
+          - /placeholder: Describe el problema detalladamente...
+          - text: This is a test ticket created via playwright for UAT verification
+      - generic [ref=e41]:
+        - generic [ref=e42]:
+          - generic [ref=e43]: Categoría *
+          - combobox [ref=e44]:
+            - generic [ref=e45]: hardware
+            - img: ▼
+          - textbox [ref=e46]: hardware
+        - generic [ref=e47]:
+          - generic [ref=e48]: Prioridad *
+          - combobox [ref=e49]:
+            - generic [ref=e50]: alta
+            - img: ▼
+          - textbox [ref=e51]: alta
+      - generic [ref=e52]:
+        - generic [ref=e53]: Departamento *
+        - combobox [active] [ref=e54]:
+          - generic [ref=e55]: xqaeqv2ebxm1zmg
+          - img: ▼
+        - textbox [ref=e56]: xqaeqv2ebxm1zmg
+      - generic [ref=e57]:
+        - generic [ref=e58]: Archivos adjuntos
+        - button "Archivos adjuntos" [ref=e59]
+        - paragraph [ref=e60]: "Máximo 3 archivos, 5MB cada uno. Tipos: PNG, JPEG, PDF, ZIP"
+      - button "Crear Ticket" [ref=e61]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=e22] [cursor=pointer]:
+    - img [ref=e23]
+  - alert [ref=e26]

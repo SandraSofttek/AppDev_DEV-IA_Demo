@@ -35,7 +35,7 @@ export function CommentList({ ticketId, userRole = 'cliente' }: CommentListProps
   const fetchComments = async () => {
     setLoading(true);
     try {
-      const res = await fetch(`/api/tickets/${ticketId}/comments`);
+      const res = await fetch(`/api/tickets/${ticketId}/comments`, { credentials: 'include' });
       if (res.ok) {
         const data = await res.json();
         setComments(data.items || []);
@@ -55,7 +55,8 @@ export function CommentList({ ticketId, userRole = 'cliente' }: CommentListProps
       const res = await fetch(`/api/tickets/${ticketId}/comments`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ content: newComment, esInterno: isInternal }),
+        credentials: 'include',
+        body: JSON.stringify({ content: newComment, isInternal }),
       });
 
       if (res.ok) {

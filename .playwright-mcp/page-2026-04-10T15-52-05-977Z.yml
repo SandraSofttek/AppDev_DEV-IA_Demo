@@ -1,0 +1,48 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e104]:
+    - generic [ref=e105]:
+      - link "Volver" [ref=e106] [cursor=pointer]:
+        - /url: /
+        - img [ref=e107]
+        - text: Volver
+      - link "Mi Lista" [ref=e109] [cursor=pointer]:
+        - /url: /
+        - img [ref=e110]
+        - text: Mi Lista
+    - generic [ref=e111]:
+      - generic [ref=e113]:
+        - heading "Nuevo ticket de verificación" [level=2] [ref=e114]
+        - paragraph [ref=e115]: TKT-2026-00001
+      - generic [ref=e116]:
+        - generic [ref=e117]:
+          - text: "Estado:"
+          - generic [ref=e118]: nuevo
+        - generic [ref=e119]:
+          - text: "Prioridad:"
+          - generic [ref=e120]: media
+        - generic [ref=e121]: "Categoría: hardware"
+      - generic [ref=e122]:
+        - heading "Descripción" [level=3] [ref=e123]
+        - paragraph [ref=e124]: Este ticket es para verificar que la fecha y el departamento se muestran correctamente
+      - generic [ref=e125]:
+        - generic [ref=e126]: "Departamento: No asignado"
+        - generic [ref=e127]:
+          - text: "Cliente:"
+          - generic [ref=e128]: Test User
+        - generic [ref=e129]: "Creado: 10 abr 2026, 09:51"
+      - generic [ref=e130]:
+        - heading "Comentarios" [level=3] [ref=e131]
+        - generic [ref=e132]:
+          - textbox "Agregar un comentario..." [ref=e133]
+          - button "Enviar Comentario" [disabled]
+        - generic [ref=e135]:
+          - checkbox "Ver comentarios internos" [ref=e136]
+          - text: Ver comentarios internos
+        - paragraph [ref=e137]: No hay comentarios
+      - generic [ref=e138]:
+        - heading "Historial de Cambios" [level=3] [ref=e139]
+        - paragraph [ref=e140]: No hay cambios registrados
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=e9] [cursor=pointer]:
+    - img [ref=e10]
+  - alert [ref=e13]

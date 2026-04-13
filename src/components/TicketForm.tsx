@@ -28,6 +28,7 @@ export function TicketForm({ onSuccess }: TicketFormProps) {
   const [category, setCategory] = useState('');
   const [priority, setPriority] = useState('');
   const [departmentId, setDepartmentId] = useState('');
+  const [departmentName, setDepartmentName] = useState('');
   const [attachments, setAttachments] = useState<File[]>([]);
 
   useEffect(() => {
@@ -36,7 +37,7 @@ export function TicketForm({ onSuccess }: TicketFormProps) {
 
   const fetchDepartments = async () => {
     try {
-      const res = await fetch('/api/departments');
+      const res = await fetch('/api/departments', { credentials: 'include' });
       if (res.ok) {
         const data = await res.json();
         if (data.items) {
@@ -81,7 +82,7 @@ export function TicketForm({ onSuccess }: TicketFormProps) {
       formData.append('description', description);
       formData.append('category', category);
       formData.append('priority', priority);
-      formData.append('departmentId', departmentId);
+      formData.append('department', departmentId);
 
       // Add attachments (max 3)
       const filesToUpload = attachments.slice(0, 3);
@@ -91,6 +92,7 @@ export function TicketForm({ onSuccess }: TicketFormProps) {
 
       const res = await fetch('/api/tickets', {
         method: 'POST',
+        credentials: 'include',
         body: formData,
       });
 
@@ -180,7 +182,7 @@ export function TicketForm({ onSuccess }: TicketFormProps) {
               <SelectItem value="hardware">Hardware</SelectItem>
               <SelectItem value="software">Software</SelectItem>
               <SelectItem value="red">Red</SelectItem>
-              <SelectItem value="otro">Otro</SelectItem>
+              <SelectItem value="otros">Otros</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -203,9 +205,19 @@ export function TicketForm({ onSuccess }: TicketFormProps) {
 
       <div className="space-y-2">
         <Label htmlFor="department">Departamento *</Label>
-        <Select value={departmentId} onValueChange={(value) => setDepartmentId(value || '')} required>
+        <Select 
+          value={departmentId} 
+          onValueChange={(value) => {
+            setDepartmentId(value || '');
+            const selectedDept = departments.find(d => d.id === value);
+            setDepartmentName(selectedDept?.name || '');
+          }} 
+          required
+        >
           <SelectTrigger>
-            <SelectValue placeholder="Selecciona un departamento" />
+            <SelectValue placeholder="Selecciona un departamento">
+              {departmentName || 'Selecciona un departamento'}
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             {departments.map((dept) => (

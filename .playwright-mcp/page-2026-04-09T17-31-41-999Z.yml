@@ -1,0 +1,22 @@
+- generic [ref=e5]:
+  - main [ref=e6]:
+    - generic [ref=e7]:
+      - figure [ref=e9]:
+        - img "PocketBase logo" [ref=e10]
+        - generic [ref=e11]:
+          - text: Pocket
+          - strong [ref=e12]: Base
+      - heading "Superuser login" [level=4] [ref=e14]
+      - generic [ref=e15]:
+        - generic [ref=e16]:
+          - generic [ref=e17]: Email *
+          - textbox "Email *" [active] [ref=e18]
+        - generic [ref=e19]:
+          - generic [ref=e20]: Password *
+          - textbox "Password *" [ref=e21]
+          - link "Forgotten password?" [ref=e23] [cursor=pointer]:
+            - /url: "#/request-password-reset"
+        - button "Login " [ref=e24] [cursor=pointer]:
+          - generic [ref=e25]: Login
+          - generic [ref=e26]: 
+  - contentinfo [ref=e27]

@@ -12,12 +12,14 @@ const REFRESH_TOKEN_EXPIRY = '7d'; // 7 days
 // Generate JWT token
 export async function generateToken(user: User): Promise<string> {
   const token = await new SignJWT({
-    userId: user.id,
+    id: user.id,
     email: user.email,
     username: user.username,
     role: user.role,
     firstName: user.firstName,
     lastName: user.lastName,
+    department: user.department || '',
+    active: user.active ?? true,
   })
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt()

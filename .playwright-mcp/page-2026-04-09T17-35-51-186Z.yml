@@ -1,0 +1,99 @@
+- generic [ref=e3]:
+  - complementary [ref=e28]:
+    - link "PocketBase logo" [ref=e29] [cursor=pointer]:
+      - /url: "#/"
+      - img "PocketBase logo" [ref=e30]
+    - navigation [ref=e31]:
+      - link "Collections" [ref=e32] [cursor=pointer]:
+        - /url: "#/collections"
+        - generic [ref=e33]: 
+      - link "Logs" [ref=e34] [cursor=pointer]:
+        - /url: "#/logs"
+        - generic [ref=e35]: 
+      - link "Settings" [ref=e36] [cursor=pointer]:
+        - /url: "#/settings"
+        - generic [ref=e37]: 
+    - button "Logged superuser menu" [ref=e38] [cursor=pointer]:
+      - generic [ref=e39]: SP
+      - menu
+  - generic [ref=e4]:
+    - complementary [ref=e517]:
+      - generic [ref=e518]:
+        - generic [ref=e519]: System
+        - link "Application" [ref=e520] [cursor=pointer]:
+          - /url: "#/settings"
+          - generic [ref=e521]: 
+          - generic [ref=e522]: Application
+        - link "Mail settings" [ref=e523] [cursor=pointer]:
+          - /url: "#/settings/mail"
+          - generic [ref=e524]: 
+          - generic [ref=e525]: Mail settings
+        - link "Files storage" [ref=e526] [cursor=pointer]:
+          - /url: "#/settings/storage"
+          - generic [ref=e527]: 
+          - generic [ref=e528]: Files storage
+        - link "Backups" [ref=e529] [cursor=pointer]:
+          - /url: "#/settings/backups"
+          - generic [ref=e530]: 
+          - generic [ref=e531]: Backups
+        - link "Crons" [ref=e532] [cursor=pointer]:
+          - /url: "#/settings/crons"
+          - generic [ref=e533]: 
+          - generic [ref=e534]: Crons
+        - generic [ref=e536]: Sync
+        - link "Export collections" [ref=e537] [cursor=pointer]:
+          - /url: "#/settings/export-collections"
+          - generic [ref=e538]: 
+          - generic [ref=e539]: Export collections
+        - link "Import collections" [ref=e540] [cursor=pointer]:
+          - /url: "#/settings/import-collections"
+          - generic [ref=e541]: 
+          - generic [ref=e542]: Import collections
+    - generic [ref=e544]:
+      - main [ref=e545]:
+        - navigation [ref=e547]:
+          - generic [ref=e548]: Settings /
+          - generic [ref=e549]: Application
+        - generic [ref=e551]:
+          - generic [ref=e560]:
+            - generic [ref=e562]:
+              - generic [ref=e563]: Application name *
+              - textbox "Application name *" [ref=e564]: Acme
+            - generic [ref=e566]:
+              - generic [ref=e567]: Application URL *
+              - textbox "Application URL *" [ref=e568]: http://localhost:8090
+            - generic [ref=e570]:
+              - button " User IP proxy headers Disabled " [ref=e572] [cursor=pointer]:
+                - generic [ref=e573]:
+                  - generic [ref=e574]: 
+                  - generic [ref=e575]: User IP proxy headers
+                - generic [ref=e576]: Disabled
+                - text: 
+              - button " Rate limiting Disabled " [ref=e578] [cursor=pointer]:
+                - generic [ref=e579]:
+                  - generic [ref=e580]: 
+                  - generic [ref=e581]: Rate limiting
+                - generic [ref=e582]: Disabled
+                - text: 
+              - button " Batch API Disabled " [ref=e584] [cursor=pointer]:
+                - generic [ref=e585]:
+                  - generic [ref=e586]: 
+                  - generic [ref=e587]: Batch API
+                - generic [ref=e588]: Disabled
+                - text: 
+            - generic [ref=e590]:
+              - checkbox "Hide collection create and edit controls "
+              - generic [ref=e591]:
+                - generic [ref=e592]: Hide collection create and edit controls
+                - generic [ref=e593] [cursor=pointer]: 
+          - button "Save changes" [disabled] [ref=e595]:
+            - generic [ref=e596]: Save changes
+      - contentinfo [ref=e553]:
+        - link " Docs" [ref=e554] [cursor=pointer]:
+          - /url: https://pocketbase.io/docs
+          - generic [ref=e555]: 
+          - generic [ref=e556]: Docs
+        - generic [ref=e557]: "|"
+        - link "PocketBase v0.36.7" [ref=e558] [cursor=pointer]:
+          - /url: https://github.com/pocketbase/pocketbase/releases
+          - generic [ref=e559]: PocketBase v0.36.7

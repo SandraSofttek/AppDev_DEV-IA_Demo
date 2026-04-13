@@ -1,0 +1,39 @@
+- generic [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]: Registrarse
+      - generic [ref=e6]: Crea una cuenta para comenzar
+    - generic [ref=e8]:
+      - generic [ref=e31]:
+        - generic [ref=e32]: Usuario
+        - textbox "Usuario" [ref=e33]:
+          - /placeholder: Tu nombre de usuario
+          - text: TestUserManual
+      - generic [ref=e34]:
+        - generic [ref=e35]:
+          - generic [ref=e36]: Nombre
+          - textbox "Nombre" [active] [ref=e37]:
+            - /placeholder: Tu nombre
+            - text: Usuario
+        - generic [ref=e38]:
+          - generic [ref=e39]: Apellido
+          - textbox "Apellido" [ref=e40]:
+            - /placeholder: Tu apellido
+      - generic [ref=e9]:
+        - generic [ref=e10]: Email
+        - textbox "Email" [ref=e11]:
+          - /placeholder: tu@email.com
+          - text: testmanual@test.com
+      - generic [ref=e12]:
+        - generic [ref=e13]: Contraseña
+        - textbox "Contraseña" [ref=e14]:
+          - /placeholder: Tu contraseña
+          - text: Test1234!
+      - button "Registrarse" [ref=e41]
+      - generic [ref=e16]:
+        - text: ¿Ya tienes cuenta?
+        - button "Inicia sesión" [ref=e42]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=e25] [cursor=pointer]:
+    - img [ref=e26]
+  - alert [ref=e29]

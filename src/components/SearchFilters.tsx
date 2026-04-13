@@ -132,7 +132,7 @@ export function SearchFilters({ onSearch }: SearchFiltersProps) {
           <option value="hardware">Hardware</option>
           <option value="software">Software</option>
           <option value="red">Red</option>
-          <option value="otro">Otro</option>
+          <option value="otros">Otros</option>
         </select>
       </div>
 

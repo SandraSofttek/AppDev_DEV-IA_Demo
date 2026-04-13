@@ -1,0 +1,48 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e110]:
+    - generic [ref=e111]:
+      - link "Volver" [ref=e112] [cursor=pointer]:
+        - /url: /
+        - img [ref=e113]
+        - text: Volver
+      - link "Mi Lista" [ref=e115] [cursor=pointer]:
+        - /url: /
+        - img [ref=e116]
+        - text: Mi Lista
+    - generic [ref=e117]:
+      - generic [ref=e119]:
+        - heading "Test ticket from playwright" [level=2] [ref=e120]
+        - paragraph [ref=e121]: TKT-2026-00001
+      - generic [ref=e122]:
+        - generic [ref=e123]:
+          - text: "Estado:"
+          - generic [ref=e124]: nuevo
+        - generic [ref=e125]:
+          - text: "Prioridad:"
+          - generic [ref=e126]: alta
+        - generic [ref=e127]: "Categoría: hardware"
+      - generic [ref=e128]:
+        - heading "Descripción" [level=3] [ref=e129]
+        - paragraph [ref=e130]: This is a test ticket created via playwright for UAT verification
+      - generic [ref=e131]:
+        - generic [ref=e132]: "Departamento:"
+        - generic [ref=e133]:
+          - text: "Cliente:"
+          - generic [ref=e134]: Test User
+        - generic [ref=e135]: "Creado: Invalid Date"
+      - generic [ref=e136]:
+        - heading "Comentarios" [level=3] [ref=e137]
+        - generic [ref=e138]:
+          - textbox "Agregar un comentario..." [ref=e139]
+          - button "Enviar Comentario" [disabled]
+        - generic [ref=e141]:
+          - checkbox "Ver comentarios internos" [ref=e142]
+          - text: Ver comentarios internos
+        - paragraph [ref=e143]: No hay comentarios
+      - generic [ref=e144]:
+        - heading "Historial de Cambios" [level=3] [ref=e145]
+        - paragraph [ref=e146]: No hay cambios registrados
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=e22] [cursor=pointer]:
+    - img [ref=e23]
+  - alert [ref=e26]

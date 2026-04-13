@@ -1,0 +1,47 @@
+- generic [ref=e1]:
+  - generic [ref=e29]:
+    - link "Volver" [ref=e31] [cursor=pointer]:
+      - /url: /
+      - img [ref=e32]
+      - text: Volver
+    - heading "Crear Nuevo Ticket" [level=1] [ref=e34]
+    - generic [ref=e35]:
+      - generic [ref=e36]:
+        - generic [ref=e37]: Título *
+        - textbox "Título *" [ref=e38]:
+          - /placeholder: Título del ticket (máximo 200 caracteres)
+          - text: Nuevo ticket de verificación
+        - paragraph [ref=e39]: 28/200
+      - generic [ref=e40]:
+        - generic [ref=e41]: Descripción *
+        - textbox "Descripción *" [ref=e42]:
+          - /placeholder: Describe el problema detalladamente...
+          - text: Este ticket es para verificar que la fecha y el departamento se muestran correctamente
+      - generic [ref=e43]:
+        - generic [ref=e44]:
+          - generic [ref=e45]: Categoría *
+          - combobox [ref=e46]:
+            - generic [ref=e47]: hardware
+            - img: ▼
+          - textbox [ref=e48]: hardware
+        - generic [ref=e49]:
+          - generic [ref=e50]: Prioridad *
+          - combobox [active] [ref=e51]:
+            - generic [ref=e52]: media
+            - img: ▼
+          - textbox [ref=e53]: media
+      - generic [ref=e54]:
+        - generic [ref=e55]: Departamento *
+        - combobox [ref=e56]:
+          - generic [ref=e57]: Selecciona un departamento
+          - img: ▼
+        - textbox [ref=e58]
+      - generic [ref=e59]:
+        - generic [ref=e60]: Archivos adjuntos
+        - button "Archivos adjuntos" [ref=e61]
+        - paragraph [ref=e62]: "Máximo 3 archivos, 5MB cada uno. Tipos: PNG, JPEG, PDF, ZIP"
+      - button "Crear Ticket" [ref=e63]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=e9] [cursor=pointer]:
+    - img [ref=e10]
+  - alert [ref=e13]

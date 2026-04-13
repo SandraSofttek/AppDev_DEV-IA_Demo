@@ -75,6 +75,7 @@ export function AuthForm({ mode: initialMode = 'login' }: AuthFormProps) {
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
         body: JSON.stringify(body),
       });
 
@@ -94,8 +95,8 @@ export function AuthForm({ mode: initialMode = 'login' }: AuthFormProps) {
         return;
       }
 
-      // Success - redirect to dashboard
-      router.push('/dashboard');
+      // Success - force a page reload by resetting the URL without triggering navigation
+      window.location.replace('/');
     } catch {
       setError('Error de conexión');
     } finally {

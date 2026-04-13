@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { 
@@ -60,10 +60,21 @@ export function TicketList({ onSelectTicket }: TicketListProps) {
     category: '',
     search: '',
   });
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+  const searchTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Debounce search input (300ms)
+  const handleSearchChange = (value: string) => {
+    setFilters(prev => ({ ...prev, search: value }));
+    if (searchTimerRef.current) clearTimeout(searchTimerRef.current);
+    searchTimerRef.current = setTimeout(() => {
+      setDebouncedSearch(value);
+    }, 300);
+  };
 
   useEffect(() => {
     fetchTickets();
-  }, [page, filters]);
+  }, [page, filters.status, filters.priority, filters.category, debouncedSearch]);
 
   const fetchTickets = async () => {
     setLoading(true);
@@ -75,9 +86,10 @@ export function TicketList({ onSelectTicket }: TicketListProps) {
       if (filters.status) params.set('status', filters.status);
       if (filters.priority) params.set('priority', filters.priority);
       if (filters.category) params.set('category', filters.category);
-      if (filters.search) params.set('search', filters.search);
+      if (debouncedSearch) params.set('search', debouncedSearch);
 
-      const res = await fetch(`/api/tickets?${params}`);
+      const res = await fetch(`/api/tickets?${params}`, { credentials: 'include' });
+      if (!res.ok) throw new Error('Failed to fetch tickets');
       const data = await res.json();
       
       if (data.items) {
@@ -102,12 +114,65 @@ export function TicketList({ onSelectTicket }: TicketListProps) {
   const handleRowClick = (ticket: Ticket) => {
     if (onSelectTicket) {
       onSelectTicket(ticket);
+    } else {
+      router.push(`/tickets/${ticket.id}`);
     }
   };
+
+  // Always show filters
+  const showFilters = () => (
+    <div className="flex gap-2 flex-wrap border p-3 rounded-lg bg-gray-50">
+      <select
+        className="border rounded px-3 py-2 min-w-[140px]"
+        value={filters.status}
+        onChange={(e) => setFilters({ ...filters, status: e.target.value })}
+      >
+        <option value="">Estado: Todos</option>
+        <option value="nuevo">Nuevo</option>
+        <option value="en_proceso">En Proceso</option>
+        <option value="en_espera">En Espera</option>
+        <option value="resuelto">Resuelto</option>
+        <option value="cerrado">Cerrado</option>
+      </select>
+
+      <select
+        className="border rounded px-3 py-2 min-w-[140px]"
+        value={filters.priority}
+        onChange={(e) => setFilters({ ...filters, priority: e.target.value })}
+      >
+        <option value="">Prioridad: Todas</option>
+        <option value="baja">Baja</option>
+        <option value="media">Media</option>
+        <option value="alta">Alta</option>
+        <option value="critica">Crítica</option>
+      </select>
+
+      <select
+        className="border rounded px-3 py-2 min-w-[140px]"
+        value={filters.category}
+        onChange={(e) => setFilters({ ...filters, category: e.target.value })}
+      >
+        <option value="">Categoría: Todas</option>
+        <option value="hardware">Hardware</option>
+        <option value="software">Software</option>
+        <option value="red">Red</option>
+        <option value="otros">Otros</option>
+      </select>
+
+      <input
+        type="text"
+        placeholder="Buscar por número..."
+        className="border rounded px-3 py-2 flex-1 min-w-[150px]"
+        value={filters.search}
+        onChange={(e) => handleSearchChange(e.target.value)}
+      />
+    </div>
+  );
 
   if (loading) {
     return (
       <div className="space-y-4">
+        {showFilters()}
         <Skeleton className="h-12 w-full" />
         <Skeleton className="h-12 w-full" />
         <Skeleton className="h-12 w-full" />
@@ -119,14 +184,21 @@ export function TicketList({ onSelectTicket }: TicketListProps) {
 
   if (tickets.length === 0) {
     return (
-      <div className="text-center py-12">
-        <p className="text-gray-500 text-lg">No tienes tickets</p>
-        <Button 
-          onClick={() => router.push('/tickets/new')}
-          className="mt-4"
-        >
-          Crear tu primer ticket
-        </Button>
+      <div className="space-y-4">
+        {showFilters()}
+        <div className="text-center py-12 border rounded-lg">
+          <p className="text-gray-500 text-lg">
+            {filters.status || filters.priority || filters.category || filters.search 
+              ? "No hay tickets que coincidan con los filtros" 
+              : "No tienes tickets"}
+          </p>
+          <Button 
+            onClick={() => router.push('/tickets/new')}
+            className="mt-4"
+          >
+            Crear tu primer ticket
+          </Button>
+        </div>
       </div>
     );
   }
@@ -134,51 +206,13 @@ export function TicketList({ onSelectTicket }: TicketListProps) {
   return (
     <div className="space-y-4">
       {/* Filters */}
-      <div className="flex gap-4 flex-wrap">
-        <select
-          className="border rounded px-3 py-2"
-          value={filters.status}
-          onChange={(e) => setFilters({ ...filters, status: e.target.value })}
-        >
-          <option value="">Todos los estados</option>
-          <option value="nuevo">Nuevo</option>
-          <option value="en_proceso">En Proceso</option>
-          <option value="en_espera">En Espera</option>
-          <option value="resuelto">Resuelto</option>
-          <option value="cerrado">Cerrado</option>
-        </select>
+      {showFilters()}
 
-        <select
-          className="border rounded px-3 py-2"
-          value={filters.priority}
-          onChange={(e) => setFilters({ ...filters, priority: e.target.value })}
-        >
-          <option value="">Todas las prioridades</option>
-          <option value="baja">Baja</option>
-          <option value="media">Media</option>
-          <option value="alta">Alta</option>
-          <option value="critica">Crítica</option>
-        </select>
-
-        <select
-          className="border rounded px-3 py-2"
-          value={filters.category}
-          onChange={(e) => setFilters({ ...filters, category: e.target.value })}
-        >
-          <option value="">Todas las categorías</option>
-          <option value="hardware">Hardware</option>
-          <option value="software">Software</option>
-          <option value="red">Red</option>
-          <option value="otro">Otro</option>
-        </select>
-
-        <input
-          type="text"
-          placeholder="Buscar por número..."
-          className="border rounded px-3 py-2"
-          value={filters.search}
-          onChange={(e) => setFilters({ ...filters, search: e.target.value })}
-        />
+      {/* Create button - always visible */}
+      <div className="flex justify-end">
+        <Button onClick={() => router.push('/tickets/new')}>
+          Crear Nuevo Ticket
+        </Button>
       </div>
 
       {/* Table */}

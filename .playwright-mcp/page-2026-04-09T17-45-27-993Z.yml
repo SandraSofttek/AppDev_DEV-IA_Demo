@@ -1,0 +1,28 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e13]:
+    - generic [ref=e14]:
+      - generic [ref=e15]:
+        - heading "Gestión de Tickets" [level=1] [ref=e16]
+        - paragraph [ref=e17]: Bienvenido, ()
+      - button "Cerrar Sesión" [ref=e18]
+    - generic [ref=e20]:
+      - tablist [ref=e21]:
+        - tab "Mis Tickets" [selected] [ref=e22]
+        - tab "Departamento" [ref=e23]
+        - tab "Todos" [ref=e24]
+      - tabpanel "Mis Tickets" [ref=e25]:
+        - button "Crear Nuevo Ticket" [ref=e27]
+        - generic [ref=e28]:
+          - combobox [ref=e29]:
+            - generic [ref=e30]: Prioridad
+            - img: ▼
+          - textbox [ref=e31]
+          - combobox [ref=e32]:
+            - generic [ref=e33]: Categoría
+            - img: ▼
+          - textbox [ref=e34]
+        - paragraph [ref=e36]: No tienes tickets asignados
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=e9] [cursor=pointer]:
+    - img [ref=e10]
+  - alert [ref=e37]

@@ -1,0 +1,2 @@
+[     471ms] [INFO] Autofocus processing was blocked because a document already has a focused element. @ http://127.0.0.1:8090/_/#/login:0
+[     505ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://127.0.0.1:8090/_/#/login:0

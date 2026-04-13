@@ -24,29 +24,14 @@ export async function POST(request: Request) {
 
     const { email, password } = validation.data;
 
-    // Find user by email
+    // Find user by email and verify password using PocketBase auth
     let user;
     try {
-      user = await pb.collection('users').getFirstListItem(`email="${email}"`);
-    } catch {
+      // Use PocketBase's built-in auth to verify password
+      const authData = await pb.collection('users').authWithPassword(email, password);
+      user = authData.record;
+    } catch (error) {
       // Don't reveal if email exists
-      return NextResponse.json(
-        { error: 'Credenciales inválidas' },
-        { status: 401 }
-      );
-    }
-
-    // Check if user is active
-    if (!user.active) {
-      return NextResponse.json(
-        { error: 'Usuario inactivo. Contacte al administrador.' },
-        { status: 403 }
-      );
-    }
-
-    // Verify password
-    const isValidPassword = await verifyPassword(password, user.password);
-    if (!isValidPassword) {
       return NextResponse.json(
         { error: 'Credenciales inválidas' },
         { status: 401 }
@@ -61,6 +46,7 @@ export async function POST(request: Request) {
       firstName: user.firstName,
       lastName: user.lastName,
       role: user.role,
+      department: user.department || '',
       active: user.active,
       createdAt: user.created,
       updatedAt: user.updated,
@@ -76,6 +62,8 @@ export async function POST(request: Request) {
           firstName: user.firstName,
           lastName: user.lastName,
           role: user.role,
+          department: user.department || '',
+          active: user.active,
         },
       },
       { status: 200 }

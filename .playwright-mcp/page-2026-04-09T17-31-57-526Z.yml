@@ -1,0 +1,149 @@
+- generic [ref=e3]:
+  - complementary [ref=e28]:
+    - link "PocketBase logo" [ref=e29] [cursor=pointer]:
+      - /url: "#/"
+      - img "PocketBase logo" [ref=e30]
+    - navigation [ref=e31]:
+      - link "Collections" [ref=e32] [cursor=pointer]:
+        - /url: "#/collections"
+        - generic [ref=e33]: 
+      - link "Logs" [ref=e34] [cursor=pointer]:
+        - /url: "#/logs"
+        - generic [ref=e35]: 
+      - link "Settings" [ref=e36] [cursor=pointer]:
+        - /url: "#/settings"
+        - generic [ref=e37]: 
+    - button "Logged superuser menu" [ref=e38] [cursor=pointer]:
+      - generic [ref=e39]: SP
+      - menu
+  - generic [ref=e4]:
+    - complementary [ref=e40]:
+      - generic [ref=e42]:
+        - generic: 
+        - textbox "Search collections..." [ref=e43]
+      - separator [ref=e44]
+      - generic [ref=e45]:
+        - link "users" [ref=e46] [cursor=pointer]:
+          - /url: "#/collections?collection=_pb_users_auth_"
+          - generic [ref=e47]: 
+          - generic [ref=e48]: users
+          - generic [ref=e50]: 
+        - button "Collapse system collections" [ref=e51] [cursor=pointer]:
+          - generic [ref=e52]: System
+          - generic [ref=e53]: 
+      - button " New collection" [ref=e55] [cursor=pointer]:
+        - generic [ref=e56]: 
+        - generic [ref=e57]: New collection
+    - generic [ref=e59]:
+      - main [ref=e60]:
+        - generic [ref=e61]:
+          - navigation [ref=e62]:
+            - generic [ref=e63]: Collections /
+            - generic [ref=e64]: users
+          - generic [ref=e65]:
+            - button "Edit collection" [ref=e66] [cursor=pointer]:
+              - generic [ref=e67]: 
+            - button "Refresh" [ref=e68] [cursor=pointer]:
+              - generic [ref=e69]: 
+          - generic [ref=e70]:
+            - button " API Preview" [ref=e71] [cursor=pointer]:
+              - generic [ref=e72]: 
+              - generic [ref=e73]: API Preview
+            - button " New record" [ref=e74] [cursor=pointer]:
+              - generic [ref=e75]: 
+              - generic [ref=e76]: New record
+        - generic [ref=e77]:
+          - generic [ref=e79]: 
+          - textbox [ref=e83]:
+            - generic [ref=e84]:
+              - generic: Search term or filter like created > "2022-01-01"...
+        - generic [ref=e85]:
+          - menu
+          - table [ref=e87]:
+            - rowgroup [ref=e88]:
+              - row " id   email   emailVisibility   verified   name   avatar   created   updated  Toggle columns" [ref=e89]:
+                - columnheader [ref=e90]:
+                  - generic [ref=e91]:
+                    - checkbox
+                - columnheader " id " [ref=e93] [cursor=pointer]:
+                  - generic [ref=e94]:
+                    - generic [ref=e95]: 
+                    - generic [ref=e96]: id
+                  - text: 
+                - columnheader " email " [ref=e97] [cursor=pointer]:
+                  - generic [ref=e98]:
+                    - generic [ref=e99]: 
+                    - generic [ref=e100]: email
+                  - text: 
+                - columnheader " emailVisibility " [ref=e101] [cursor=pointer]:
+                  - generic [ref=e102]:
+                    - generic [ref=e103]: 
+                    - generic [ref=e104]: emailVisibility
+                  - text: 
+                - columnheader " verified " [ref=e105] [cursor=pointer]:
+                  - generic [ref=e106]:
+                    - generic [ref=e107]: 
+                    - generic [ref=e108]: verified
+                  - text: 
+                - columnheader " name " [ref=e109] [cursor=pointer]:
+                  - generic [ref=e110]:
+                    - generic [ref=e111]: 
+                    - generic [ref=e112]: name
+                  - text: 
+                - columnheader " avatar " [ref=e113] [cursor=pointer]:
+                  - generic [ref=e114]:
+                    - generic [ref=e115]: 
+                    - generic [ref=e116]: avatar
+                  - text: 
+                - columnheader " created " [ref=e117] [cursor=pointer]:
+                  - generic [ref=e118]:
+                    - generic [ref=e119]: 
+                    - generic [ref=e120]: created
+                  - text: 
+                - columnheader " updated " [ref=e121] [cursor=pointer]:
+                  - generic [ref=e122]:
+                    - generic [ref=e123]: 
+                    - generic [ref=e124]: updated
+                  - text: 
+                - columnheader "Toggle columns" [ref=e125]:
+                  - button "Toggle columns" [ref=e126] [cursor=pointer]:
+                    - generic [ref=e127]: 
+            - rowgroup [ref=e128]:
+              - row "Copy to clipboard 395a7yueyh364eo test1@example.com False False N/A N/A 2026-04-09 17:22:02 UTC 2026-04-09 17:22:02 UTC " [ref=e129] [cursor=pointer]:
+                - cell [ref=e130]:
+                  - generic [ref=e131]:
+                    - checkbox
+                - cell "Copy to clipboard 395a7yueyh364eo" [ref=e133]:
+                  - generic [ref=e134]:
+                    - button "Copy to clipboard" [ref=e135]: 
+                    - generic [ref=e136]: 395a7yueyh364eo
+                - cell "test1@example.com" [ref=e137]:
+                  - generic "test1@example.com" [ref=e138]
+                - cell "False" [ref=e139]:
+                  - generic [ref=e140]: "False"
+                - cell "False" [ref=e141]:
+                  - generic [ref=e142]: "False"
+                - cell "N/A" [ref=e143]
+                - cell "N/A" [ref=e144]
+                - cell "2026-04-09 17:22:02 UTC" [ref=e145]:
+                  - generic [ref=e146]:
+                    - generic [ref=e147]: 2026-04-09
+                    - generic [ref=e148]: 17:22:02 UTC
+                - cell "2026-04-09 17:22:02 UTC" [ref=e149]:
+                  - generic [ref=e150]:
+                    - generic [ref=e151]: 2026-04-09
+                    - generic [ref=e152]: 17:22:02 UTC
+                - cell "" [ref=e153]:
+                  - generic [ref=e154]: 
+      - contentinfo [ref=e155]:
+        - generic [ref=e156]:
+          - generic [ref=e157]: "Total found:"
+          - generic [ref=e158]: "1"
+        - link " Docs" [ref=e159] [cursor=pointer]:
+          - /url: https://pocketbase.io/docs
+          - generic [ref=e160]: 
+          - generic [ref=e161]: Docs
+        - generic [ref=e162]: "|"
+        - link "PocketBase v0.36.7" [ref=e163] [cursor=pointer]:
+          - /url: https://github.com/pocketbase/pocketbase/releases
+          - generic [ref=e164]: PocketBase v0.36.7

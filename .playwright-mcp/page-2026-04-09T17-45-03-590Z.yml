@@ -1,0 +1,23 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e13]:
+    - generic [ref=e14]:
+      - generic [ref=e15]: Iniciar Sesión
+      - generic [ref=e16]: Ingresa tus credenciales para acceder al sistema
+    - generic [ref=e18]:
+      - generic [ref=e19]:
+        - generic [ref=e20]: Email
+        - textbox "Email" [ref=e21]:
+          - /placeholder: tu@email.com
+      - generic [ref=e22]:
+        - generic [ref=e23]: Contraseña
+        - textbox "Contraseña" [ref=e24]:
+          - /placeholder: Tu contraseña
+      - button "Iniciar Sesión" [ref=e25]
+      - generic [ref=e26]:
+        - text: ¿No tienes cuenta?
+        - button "Regístrate" [ref=e27]
+      - button "¿Olvidaste tu contraseña?" [ref=e29]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=e9] [cursor=pointer]:
+    - img [ref=e10]
+  - alert [ref=e30]
