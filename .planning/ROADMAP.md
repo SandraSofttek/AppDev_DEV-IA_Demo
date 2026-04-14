@@ -45,6 +45,10 @@
 7. Dashboard muestra tiempo promedio de resolución
 8. Dashboard lista tickets abiertos > 7 días
 
+**Plans:** 2 plans
+- [x] 02-01-PLAN.md — Gestión de Departamentos (CRUD, lista, formulario, agentes)
+- [x] 02-02-PLAN.md — Dashboard de Supervisor (KPIs, métricas, tickets viejos)
+
 **Depends on:** Phase 1
 
 ---
