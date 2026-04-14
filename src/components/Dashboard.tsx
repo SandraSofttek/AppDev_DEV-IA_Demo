@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { TicketList } from './TicketList';
 import { AgentTicketList } from './AgentTicketList';
 import { Button } from '@/components/ui/button';
@@ -51,6 +52,20 @@ export function Dashboard() {
     return <div>Error loading user</div>;
   }
 
+  // Role-based navigation items
+  const getNavItems = () => {
+    const items = [];
+    
+    if (user.role === 'supervisor') {
+      items.push(
+        { label: 'Dashboard', href: '/supervisor' },
+        { label: 'Departamentos', href: '/departments' },
+      );
+    }
+    
+    return items;
+  };
+
   return (
     <div className="container mx-auto p-6">
       <div className="mb-6 flex justify-between items-center">
@@ -62,9 +77,21 @@ export function Dashboard() {
             Bienvenido, {user.firstName} {user.lastName} ({user.role})
           </p>
         </div>
-        <Button variant="outline" onClick={handleLogout}>
-          Cerrar Sesión
-        </Button>
+        <div className="flex gap-2 items-center">
+          {user.role === 'supervisor' && (
+            <div className="flex gap-2 mr-4">
+              <Link href="/supervisor">
+                <Button variant="outline" size="sm">Dashboard</Button>
+              </Link>
+              <Link href="/departments">
+                <Button variant="outline" size="sm">Departamentos</Button>
+              </Link>
+            </div>
+          )}
+          <Button variant="outline" onClick={handleLogout}>
+            Cerrar Sesión
+          </Button>
+        </div>
       </div>
       
       {user.role === 'cliente' ? <TicketList /> : <AgentTicketList />}
