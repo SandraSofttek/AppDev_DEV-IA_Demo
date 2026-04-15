@@ -1,7 +1,15 @@
 import { NextResponse } from 'next/server';
-import { pb } from '@/lib/pocketbase';
+import PocketBase from 'pocketbase';
 import { verifyToken } from '@/lib/auth';
 import type { NextRequest } from 'next/server';
+
+async function getAdminPB() {
+  const pb = new PocketBase(process.env.NEXT_PUBLIC_POCKETBASE_URL || 'http://127.0.0.1:8090');
+  const adminEmail = process.env.POCKETBASE_ADMIN_EMAIL || 'sandra.pineda@softtek.com';
+  const adminPassword = process.env.POCKETBASE_ADMIN_PASSWORD || 'Pocketbase123!';
+  await pb.admins.authWithPassword(adminEmail, adminPassword);
+  return pb;
+}
 
 // PUT /api/departments/:id - Update department
 export async function PUT(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -21,6 +29,8 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
     if (user.role !== 'supervisor') {
       return NextResponse.json({ error: 'No autorizado' }, { status: 403 });
     }
+
+    const pb = await getAdminPB();
 
     // Check if department exists
     try {
@@ -101,6 +111,8 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
       return NextResponse.json({ error: 'No autorizado' }, { status: 403 });
     }
 
+    const pb = await getAdminPB();
+
     // Check if department exists
     let department;
     try {
@@ -113,7 +125,7 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
     }
 
     // If trying to deactivate, check for open tickets
-    if (department.active === true) {
+    if (department.active) {
       // Check for open tickets in this department
       const openTickets = await pb.collection('tickets').getList(1, 1, {
         filter: `department="${id}" && status != "cerrado"`,
@@ -128,9 +140,16 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
     }
 
     // Soft delete - set active to false
-    const updated = await pb.collection('departments').update(id, { active: false });
-
-    return NextResponse.json(updated);
+    try {
+      const updated = await pb.collection('departments').update(id, { active: false });
+      return NextResponse.json(updated);
+    } catch (updateError) {
+      console.error('Error updating department:', updateError);
+      return NextResponse.json(
+        { error: 'Error al actualizar departamento', details: String(updateError) },
+        { status: 500 }
+      );
+    }
   } catch (error) {
     console.error('Error deleting department:', error);
     return NextResponse.json(

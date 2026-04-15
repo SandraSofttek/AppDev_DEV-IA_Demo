@@ -1,7 +1,15 @@
 import { NextResponse } from 'next/server';
-import { pb } from '@/lib/pocketbase';
+import PocketBase from 'pocketbase';
 import { verifyToken } from '@/lib/auth';
 import type { NextRequest } from 'next/server';
+
+async function getAdminPB() {
+  const pb = new PocketBase(process.env.NEXT_PUBLIC_POCKETBASE_URL || 'http://127.0.0.1:8090');
+  const adminEmail = process.env.POCKETBASE_ADMIN_EMAIL || 'sandra.pineda@softtek.com';
+  const adminPassword = process.env.POCKETBASE_ADMIN_PASSWORD || 'Pocketbase123!';
+  await pb.admins.authWithPassword(adminEmail, adminPassword);
+  return pb;
+}
 
 // GET /api/departments - List departments with optional filter by active
 export async function GET(request: NextRequest) {
@@ -16,19 +24,20 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Token inválido' }, { status: 401 });
     }
 
-    // Only supervisors can list departments
-    if (user.role !== 'supervisor') {
-      return NextResponse.json({ error: 'No autorizado' }, { status: 403 });
-    }
-
     const { searchParams } = new URL(request.url);
     const activeFilter = searchParams.get('active');
+    const userRole = user.role;
 
+    // Supervisors can see all departments (with optional filter)
+    // Other users only see active departments
     let filter = '';
-    if (activeFilter !== null) {
+    if (userRole !== 'supervisor') {
+      filter = 'active = true';
+    } else if (activeFilter !== null) {
       filter = `active = ${activeFilter === 'true'}`;
     }
 
+    const pb = await getAdminPB();
     const departments = await pb.collection('departments').getList(1, 50, {
       filter,
       sort: 'name',
@@ -106,6 +115,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Create department
+    const pb = await getAdminPB();
     const department = await pb.collection('departments').create({
       name: name.trim(),
       description: description?.trim() || '',

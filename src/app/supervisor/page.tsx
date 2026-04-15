@@ -78,7 +78,7 @@ export default function SupervisorPage() {
       <div className="mb-6 flex justify-between items-center">
         <div>
           <h1 className="text-2xl font-bold">Dashboard del Supervisor</h1>
-          <p className="text-gray-600">
+          <p className="text-muted-foreground">
             Bienvenido, {user.firstName} {user.lastName}
           </p>
         </div>

@@ -78,13 +78,18 @@ export default function DepartmentsPage() {
       <div className="mb-6 flex justify-between items-center">
         <div>
           <h1 className="text-2xl font-bold">Gestión de Departamentos</h1>
-          <p className="text-gray-600">
+          <p className="text-muted-foreground">
             Bienvenido, {user.firstName} {user.lastName}
           </p>
         </div>
-        <Button variant="outline" onClick={handleLogout}>
-          Cerrar Sesión
-        </Button>
+        <div className="flex gap-2">
+          <Button variant="outline" onClick={() => router.push('/supervisor')}>
+            ← Dashboard
+          </Button>
+          <Button variant="outline" onClick={handleLogout}>
+            Cerrar Sesión
+          </Button>
+        </div>
       </div>
 
       <DepartmentList />

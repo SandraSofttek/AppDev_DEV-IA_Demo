@@ -1,7 +1,12 @@
-# Problemas y Soluciones - Phase 1
+# Problemas y Soluciones
+
+**Proyecto:** Help Desk - GSD-Ejercicio
+
+---
+
+## Phase 1: Autenticación y Gestión de Tickets
 
 **Fecha:** 2026-04-08
-**Proyecto:** Help Desk - GSD-Ejercicio
 
 ---
 
@@ -137,8 +142,147 @@ let filtered = allComments.filter(c => c.ticket === id);
 - [x] Crear comentarios funciona
 - [x] Listar comentarios funciona
 
-## Pendiente
+## Pendiente Phase 1
 
 - [ ] Testing de flujos de agente
 - [ ] Testing de detalle de tickets
 - [ ] Testing de búsqueda
+
+---
+
+## Phase 2: Dashboard y Gestión de Departamentos
+
+**Fecha:** 2026-04-15
+
+---
+
+## Problema 1: Auto-cancelación en APIs de Departments
+
+### Síntomas
+- GET /api/departments → 500 "Error al obtener departamentos"
+- Error: "ClientResponseError 0: The request was aborted (most likely autocancelled)"
+- Ocurría solo en el navegador, no en curl
+
+### Causa Raíz
+La instancia `pb` global en `@/lib/pocketbase` compartía estado de autenticación entre requests concurrentes. El SDK de PocketBase auto-cancela peticiones si detecta múltiples requests simultáneos con la misma instancia.
+
+### Solución
+Aplicar patrón `getAdminPB()` en las 3 APIs de departments:
+```typescript
+// Crear nueva instancia por request
+async function getAdminPB() {
+  const pb = new PocketBase(process.env.NEXT_PUBLIC_POCKETBASE_URL || 'http://127.0.0.1:8090');
+  const adminEmail = process.env.POCKETBASE_ADMIN_EMAIL || 'sandra.pineda@softtek.com';
+  const adminPassword = process.env.POCKETBASE_ADMIN_PASSWORD || 'Pocketbase123!';
+  await pb.admins.authWithPassword(adminEmail, adminPassword);
+  return pb;
+}
+
+// Usar en cada endpoint
+export async function GET(request: NextRequest) {
+  const pb = await getAdminPB();
+  const departments = await pb.collection('departments').getList(...);
+}
+```
+
+### Archivos Modificados
+- `src/app/api/departments/route.ts`
+- `src/app/api/departments/[id]/route.ts`
+- `src/app/api/departments/[id]/agents/route.ts`
+
+---
+
+## Problema 2: Dropdown de Departamentos no funcionaba
+
+### Síntomas
+- En la página "Crear Nuevo Ticket", el dropdown de departamento no mostraba opciones
+- No había errores en consola
+
+### Causa Raíz
+La API `/api/departments` requería rol `supervisor`, pero los clientes también necesitan ver departamentos para crear tickets.
+
+### Solución
+Modificar GET de departments para permitir cualquier usuario autenticado:
+```typescript
+// Todos los usuarios autenticados pueden ver departamentos
+// Solo supervisores pueden crear/editar/eliminar
+```
+
+---
+
+## Problema 3: Departamentos inactivos visibles en dropdown
+
+### Síntomas
+- El dropdown de departamentos mostraba todos, incluyendo los inactivos
+
+### Causa Raíz
+El GET de departments no filtraba por `active=true` para usuarios no-supervisores.
+
+### Solución
+Filtrar por `active=true` según rol:
+```typescript
+let filter = '';
+if (userRole !== 'supervisor') {
+  filter = 'active = true';
+} else if (activeFilter !== null) {
+  filter = `active = ${activeFilter === 'true'}`;
+}
+```
+
+---
+
+## Problema 4: Funcionalidad "Ver Agentes" no existía
+
+### Síntomas
+- No había forma de ver/agregar agentes a un departamento desde la UI
+
+### Solución
+1. Crear componente `DepartmentAgents.tsx` con:
+   - Lista de agentes asignados
+   - Botón "Asignar Agente"
+   - Botón "Desasignar"
+2. Crear API `/api/users` para listar agentes disponibles
+3. Agregar endpoint DELETE en `/api/departments/:id/agents`
+4. Agregar botón "Ver Agentes" en `DepartmentList.tsx`
+
+### Archivos Creados
+- `src/components/DepartmentAgents.tsx`
+- `src/app/api/users/route.ts`
+
+### Archivos Modificados
+- `src/app/api/departments/[id]/agents/route.ts` (agregado DELETE)
+- `src/components/DepartmentList.tsx`
+
+---
+
+## Problema 5: Faltaban botones de navegación
+
+### Síntomas
+- No había forma de volver al Dashboard desde la página de Departamentos
+- Botón "Mis Tickets" iba a ruta inexistente
+
+### Solución
+Agregar botones en `departments/page.tsx`:
+- "← Dashboard" → `/supervisor`
+- "Cerrar Sesión"
+
+### Pendiente
+- Crear página `/tickets` para supervisores
+- Eliminar botón "Mis Tickets" temporal
+
+---
+
+## Estado Actual Phase 2
+
+- [x] Gestión de departamentos funciona (CRUD)
+- [x] Desactivar con validación de tickets abiertos
+- [x] Ver/Asignar/Desasignar agentes
+- [x] Dashboard muestra KPIs, prioridad, carga, tiempo promedio
+- [x] Lista de tickets > 7 días funciona
+- [x] Métricas se actualizan al recargar
+
+## Pendiente Phase 2
+
+- [ ] Página `/tickets` para supervisores
+- [ ] Mejorar tabla de carga: mostrar email en lugar de nombre
+- [ ] Agregar botón "Ver Agentes" también en modal de edición
