@@ -7,6 +7,13 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 
 interface AuthFormProps {
   mode?: 'login' | 'register';
@@ -18,6 +25,53 @@ export function AuthForm({ mode: initialMode = 'login' }: AuthFormProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const [showResetModal, setShowResetModal] = useState(false);
+  const [resetEmail, setResetEmail] = useState('');
+  const [resetLoading, setResetLoading] = useState(false);
+  const [resetSuccess, setResetSuccess] = useState(false);
+  const [resetError, setResetError] = useState<string | null>(null);
+
+  const handleRequestPasswordReset = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setResetError(null);
+    setResetLoading(true);
+
+    try {
+      const res = await fetch('/api/auth/request-password-reset', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: resetEmail }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        setResetError(data.error || 'Error al procesar la solicitud');
+        return;
+      }
+
+      setResetSuccess(true);
+    } catch {
+      setResetError('Error de conexión');
+    } finally {
+      setResetLoading(false);
+    }
+  };
+
+  const openResetModal = () => {
+    setResetEmail(email);
+    setResetSuccess(false);
+    setResetError(null);
+    setShowResetModal(true);
+  };
+
+  const closeResetModal = () => {
+    setShowResetModal(false);
+    setResetEmail('');
+    setResetSuccess(false);
+    setResetError(null);
+  };
 
   // Form fields
   const [email, setEmail] = useState('');
@@ -105,6 +159,7 @@ export function AuthForm({ mode: initialMode = 'login' }: AuthFormProps) {
   };
 
   return (
+    <>
     <Card className="w-full max-w-md mx-auto">
       <CardHeader>
         <CardTitle>{mode === 'login' ? 'Iniciar Sesión' : 'Registrarse'}</CardTitle>
@@ -240,7 +295,8 @@ export function AuthForm({ mode: initialMode = 'login' }: AuthFormProps) {
             <div className="text-center text-sm">
               <button
                 type="button"
-                className="text-gray-500 hover:underline"
+                onClick={openResetModal}
+                className="text-muted-foreground hover:underline"
               >
                 ¿Olvidaste tu contraseña?
               </button>
@@ -249,5 +305,57 @@ export function AuthForm({ mode: initialMode = 'login' }: AuthFormProps) {
         </form>
       </CardContent>
     </Card>
+
+    <Dialog open={showResetModal} onOpenChange={closeResetModal}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Recuperar contraseña</DialogTitle>
+          <DialogDescription>
+            Ingresa tu email y te enviaremos un enlace para restablecer tu contraseña.
+          </DialogDescription>
+        </DialogHeader>
+
+        {resetSuccess ? (
+          <div className="space-y-4">
+            <div className="bg-green-50 text-green-700 p-4 rounded-md text-sm">
+              Se ha enviado un enlace de recuperación a tu correo electrónico. Revisa tu bandeja de entrada y sigue las instrucciones.
+            </div>
+            <Button onClick={closeResetModal} className="w-full">
+              Cerrar
+            </Button>
+          </div>
+        ) : (
+          <form onSubmit={handleRequestPasswordReset} className="space-y-4">
+            {resetError && (
+              <div className="bg-red-50 text-red-600 p-3 rounded-md text-sm">
+                {resetError}
+              </div>
+            )}
+
+            <div className="space-y-2">
+              <Label htmlFor="resetEmail">Email</Label>
+              <Input
+                id="resetEmail"
+                type="email"
+                value={resetEmail}
+                onChange={(e) => setResetEmail(e.target.value)}
+                placeholder="tu@email.com"
+                required
+              />
+            </div>
+
+            <div className="flex gap-3">
+              <Button type="button" variant="outline" onClick={closeResetModal} className="flex-1">
+                Cancelar
+              </Button>
+              <Button type="submit" className="flex-1" disabled={resetLoading}>
+                {resetLoading ? 'Enviando...' : 'Enviar enlace'}
+              </Button>
+            </div>
+          </form>
+        )}
+      </DialogContent>
+    </Dialog>
+    </>
   );
 }

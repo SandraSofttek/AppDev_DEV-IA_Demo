@@ -10,6 +10,7 @@
     "cssVariables": true,
     "prefix": ""
   },
+  "theme": "blue",
   "iconLibrary": "lucide",
   "rtl": false,
   "aliases": {

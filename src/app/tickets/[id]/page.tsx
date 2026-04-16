@@ -14,14 +14,14 @@ export default function TicketDetailPage() {
       <div className="flex gap-2 mb-4">
         <Link 
           href="/" 
-          className="flex items-center gap-2 text-gray-600 hover:text-gray-900 px-3 py-2"
+          className="flex items-center gap-2 text-muted-foreground hover:text-foreground px-3 py-2"
         >
           <ArrowLeft className="mr-2 h-4 w-4" />
           Volver
         </Link>
         <Link 
           href="/" 
-          className="flex items-center gap-2 text-gray-600 hover:text-gray-900 px-3 py-2 border rounded"
+          className="flex items-center gap-2 text-muted-foreground hover:text-foreground px-3 py-2 border rounded"
         >
           <List className="mr-2 h-4 w-4" />
           Mi Lista

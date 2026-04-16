@@ -80,22 +80,22 @@ export function TicketHistory({ ticketId }: TicketHistoryProps) {
       {expanded && (
         <div className="p-4 pt-0">
           {history.length === 0 ? (
-            <p className="text-gray-500 text-sm">No hay cambios registrados</p>
+            <p className="text-muted-foreground text-sm">No hay cambios registrados</p>
           ) : (
             <div className="space-y-3">
               {history.map((entry) => (
                 <div key={entry.id} className="flex gap-3">
-                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-sm">
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-muted flex items-center justify-center text-sm">
                     {actionIcons[entry.fieldChanged] || '📝'}
                   </div>
                   <div className="flex-1">
                     <div className="font-medium text-sm">
                       {actionLabels[entry.fieldChanged] || entry.fieldChanged}
                     </div>
-                    <div className="text-sm text-gray-600">
+                    <div className="text-sm text-muted-foreground">
                       {entry.oldValue || '(ninguno)'} → <strong>{entry.newValue}</strong>
                     </div>
-                    <div className="text-xs text-gray-400 mt-1">
+                    <div className="text-xs text-muted-foreground mt-1">
                       {entry.expand?.changedBy?.firstName} {entry.expand?.changedBy?.lastName} • {formatDate(entry.createdAt)}
                     </div>
                   </div>

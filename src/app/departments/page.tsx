@@ -82,9 +82,12 @@ export default function DepartmentsPage() {
             Bienvenido, {user.firstName} {user.lastName}
           </p>
         </div>
-        <div className="flex gap-2">
-          <Button variant="outline" onClick={() => router.push('/supervisor')}>
-            ← Dashboard
+        <div className="flex gap-2 items-center">
+          <Button variant="outline" size="sm" onClick={() => router.push('/')}>
+            Gestión de Tickets
+          </Button>
+          <Button variant="outline" size="sm" onClick={() => router.push('/supervisor')}>
+            Dashboard
           </Button>
           <Button variant="outline" onClick={handleLogout}>
             Cerrar Sesión

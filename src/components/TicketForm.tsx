@@ -156,7 +156,7 @@ export function TicketForm({ onSuccess }: TicketFormProps) {
           maxLength={200}
           required
         />
-        <p className="text-sm text-gray-500">{title.length}/200</p>
+        <p className="text-sm text-muted-foreground">{title.length}/200</p>
       </div>
 
       <div className="space-y-2">
@@ -238,7 +238,7 @@ export function TicketForm({ onSuccess }: TicketFormProps) {
           accept=".png,.jpg,.jpeg,.pdf,.zip"
           onChange={handleFileChange}
         />
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-muted-foreground">
           Máximo 3 archivos, 5MB cada uno. Tipos: PNG, JPEG, PDF, ZIP
         </p>
         

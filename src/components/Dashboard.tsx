@@ -43,7 +43,7 @@ export function Dashboard() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
       </div>
     );
   }
@@ -73,19 +73,19 @@ export function Dashboard() {
           <h1 className="text-2xl font-bold">
             {user.role === 'cliente' ? 'Mis Tickets' : 'Gestión de Tickets'}
           </h1>
-          <p className="text-gray-600">
+          <p className="text-muted-foreground">
             Bienvenido, {user.firstName} {user.lastName} ({user.role})
           </p>
         </div>
         <div className="flex gap-2 items-center">
           {user.role === 'supervisor' && (
             <div className="flex gap-2 mr-4">
-              <Link href="/supervisor">
-                <Button variant="outline" size="sm">Dashboard</Button>
-              </Link>
-              <Link href="/departments">
-                <Button variant="outline" size="sm">Departamentos</Button>
-              </Link>
+              <Button variant="outline" size="sm" onClick={() => router.push('/supervisor')}>
+                Dashboard
+              </Button>
+              <Button variant="outline" size="sm" onClick={() => router.push('/departments')}>
+                Departamentos
+              </Button>
             </div>
           )}
           <Button variant="outline" onClick={handleLogout}>

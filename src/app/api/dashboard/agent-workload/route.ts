@@ -1,7 +1,16 @@
 import { NextResponse } from 'next/server';
-import { pb } from '@/lib/pocketbase';
+import PocketBase from 'pocketbase';
 import { verifyToken } from '@/lib/auth';
 import type { NextRequest } from 'next/server';
+
+// Admin authentication helper for server-side queries
+async function getAdminPB() {
+  const pb = new PocketBase(process.env.NEXT_PUBLIC_POCKETBASE_URL || 'http://127.0.0.1:8090');
+  const adminEmail = process.env.POCKETBASE_ADMIN_EMAIL || 'sandra.pineda@softtek.com';
+  const adminPassword = process.env.POCKETBASE_ADMIN_PASSWORD || 'Pocketbase123!';
+  await pb.admins.authWithPassword(adminEmail, adminPassword);
+  return pb;
+}
 
 // GET /api/dashboard/agent-workload - Get workload by agent
 export async function GET(request: NextRequest) {
@@ -20,6 +29,9 @@ export async function GET(request: NextRequest) {
     if (user.role !== 'supervisor') {
       return NextResponse.json({ error: 'No autorizado' }, { status: 403 });
     }
+
+    // Get admin PocketBase instance for querying
+    const pb = await getAdminPB();
 
     // Get all agents
     const agents = await pb.collection('users').getList(1, 100, {

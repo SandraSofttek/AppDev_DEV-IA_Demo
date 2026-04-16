@@ -99,6 +99,10 @@ export async function GET(request: NextRequest) {
     const category = searchParams.get('category');
     const search = searchParams.get('search');
     const view = searchParams.get('view'); // assigned | department | all
+    const department = searchParams.get('department');
+    const dateFrom = searchParams.get('dateFrom');
+    const dateTo = searchParams.get('dateTo');
+    const assignedTo = searchParams.get('assignedTo');
 
     // Build filter based on role and view type - simplified for now
     let filter = '';
@@ -152,6 +156,28 @@ export async function GET(request: NextRequest) {
           t.description.toLowerCase().includes(searchLower) ||
           t.ticketNumber.toLowerCase().includes(searchLower)
         );
+      }
+      
+      // Filter by department
+      if (department) {
+        filtered = filtered.filter(t => t.department === department);
+      }
+      
+      // Filter by date range
+      if (dateFrom) {
+        const fromDate = new Date(dateFrom);
+        fromDate.setHours(0, 0, 0, 0);
+        filtered = filtered.filter(t => new Date(t.created) >= fromDate);
+      }
+      if (dateTo) {
+        const toDate = new Date(dateTo);
+        toDate.setHours(23, 59, 59, 999);
+        filtered = filtered.filter(t => new Date(t.created) <= toDate);
+      }
+      
+      // Filter by assigned agent
+      if (assignedTo) {
+        filtered = filtered.filter(t => t.assignedTo === assignedTo);
       }
       
       // Manual pagination

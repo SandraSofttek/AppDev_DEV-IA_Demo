@@ -13,6 +13,7 @@ import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
 import { DepartmentForm } from './DepartmentForm';
+import { DepartmentAgents } from './DepartmentAgents';
 
 interface Department {
   id: string;
@@ -35,6 +36,7 @@ export function DepartmentList() {
   const [filter, setFilter] = useState<string>('all');
   const [showForm, setShowForm] = useState(false);
   const [editingDepartment, setEditingDepartment] = useState<Department | null>(null);
+  const [showAgentsFor, setShowAgentsFor] = useState<Department | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -168,7 +170,7 @@ export function DepartmentList() {
           <Button onClick={handleCreate}>Crear Departamento</Button>
         </div>
         <div className="text-center py-12 border rounded-lg">
-          <p className="text-gray-500 text-lg">No hay departamentos</p>
+          <p className="text-muted-foreground text-lg">No hay departamentos</p>
           <Button onClick={handleCreate} className="mt-4">
             Crear tu primer departamento
           </Button>
@@ -230,6 +232,13 @@ export function DepartmentList() {
                     >
                       Editar
                     </Button>
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => setShowAgentsFor(dept)}
+                    >
+                      Ver Agentes
+                    </Button>
                     {dept.active && (
                       <Button
                         variant="destructive"
@@ -255,6 +264,14 @@ export function DepartmentList() {
             setShowForm(false);
             setEditingDepartment(null);
           }}
+        />
+      )}
+
+      {showAgentsFor && (
+        <DepartmentAgents
+          department={showAgentsFor}
+          onClose={() => setShowAgentsFor(null)}
+          onUpdate={fetchDepartments}
         />
       )}
     </div>

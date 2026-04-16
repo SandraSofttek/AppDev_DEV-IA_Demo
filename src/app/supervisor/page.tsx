@@ -82,7 +82,13 @@ export default function SupervisorPage() {
             Bienvenido, {user.firstName} {user.lastName}
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-2 items-center">
+          <Button variant="outline" size="sm" onClick={() => router.push('/')}>
+            Gestión de Tickets
+          </Button>
+          <Button variant="outline" size="sm" onClick={() => router.push('/departments')}>
+            Departamentos
+          </Button>
           <Button variant="outline" onClick={handleLogout}>
             Cerrar Sesión
           </Button>

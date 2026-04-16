@@ -1,7 +1,16 @@
 import { NextResponse } from 'next/server';
-import { pb } from '@/lib/pocketbase';
+import PocketBase from 'pocketbase';
 import { verifyToken } from '@/lib/auth';
 import type { NextRequest } from 'next/server';
+
+// Admin authentication helper for server-side queries
+async function getAdminPB() {
+  const pb = new PocketBase(process.env.NEXT_PUBLIC_POCKETBASE_URL || 'http://127.0.0.1:8090');
+  const adminEmail = process.env.POCKETBASE_ADMIN_EMAIL || 'sandra.pineda@softtek.com';
+  const adminPassword = process.env.POCKETBASE_ADMIN_PASSWORD || 'Pocketbase123!';
+  await pb.admins.authWithPassword(adminEmail, adminPassword);
+  return pb;
+}
 
 // GET /api/dashboard/metrics - Get tickets by status and priority
 export async function GET(request: NextRequest) {
@@ -20,6 +29,9 @@ export async function GET(request: NextRequest) {
     if (user.role !== 'supervisor') {
       return NextResponse.json({ error: 'No autorizado' }, { status: 403 });
     }
+
+    // Get admin PocketBase instance for querying
+    const pb = await getAdminPB();
 
     // Get tickets grouped by status
     const statusOptions = ['nuevo', 'en_proceso', 'en_espera', 'resuelto', 'cerrado'];
@@ -44,10 +56,10 @@ export async function GET(request: NextRequest) {
     }
 
     // Calculate average resolution time
-    // Get resolved tickets with resolvedAt timestamp
+    // Get resolved tickets with closedAt timestamp
     const resolvedTickets = await pb.collection('tickets').getList(1, 1000, {
-      filter: 'status="resuelto" && resolvedAt != null',
-      sort: '-resolvedAt',
+      filter: 'status="resuelto" && closedAt != null',
+      sort: '-closedAt',
     });
 
     let averageResolutionHours = 0;
@@ -56,9 +68,9 @@ export async function GET(request: NextRequest) {
       let count = 0;
 
       for (const ticket of resolvedTickets.items) {
-        if (ticket.createdAt && ticket.resolvedAt) {
+        if (ticket.createdAt && ticket.closedAt) {
           const created = new Date(ticket.createdAt);
-          const resolved = new Date(ticket.resolvedAt);
+          const resolved = new Date(ticket.closedAt);
           const hours = (resolved.getTime() - created.getTime()) / (1000 * 60 * 60);
           totalHours += hours;
           count++;
@@ -75,8 +87,9 @@ export async function GET(request: NextRequest) {
     });
   } catch (error) {
     console.error('Error fetching dashboard metrics:', error);
+    const errorMessage = error instanceof Error ? error.message : String(error);
     return NextResponse.json(
-      { error: 'Error al obtener métricas' },
+      { error: 'Error al obtener métricas', details: errorMessage },
       { status: 500 }
     );
   }

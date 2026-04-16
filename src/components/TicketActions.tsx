@@ -258,7 +258,7 @@ export function TicketActions({
             {loadingAgents ? (
               <p>Cargando agentes...</p>
             ) : agents.length === 0 ? (
-              <p className="text-gray-500">No hay agentes disponibles para reasignar</p>
+              <p className="text-muted-foreground">No hay agentes disponibles para reasignar</p>
             ) : (
               <Select
                 value={selectedAgentId}

@@ -11,7 +11,7 @@ async function getAdminPB() {
   return pb;
 }
 
-// GET /api/users?role=agente - List agents
+// GET /api/users?role=agente&department=xxx - List agents or users
 export async function GET(request: NextRequest) {
   try {
     const accessToken = request.cookies.get('access_token')?.value;
@@ -24,21 +24,31 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Token inválido' }, { status: 401 });
     }
 
-    if (user.role !== 'supervisor') {
+    // Allow agents and supervisors to get agent list
+    if (user.role !== 'supervisor' && user.role !== 'agente') {
       return NextResponse.json({ error: 'No autorizado' }, { status: 403 });
     }
 
     const { searchParams } = new URL(request.url);
     const role = searchParams.get('role');
+    const department = searchParams.get('department');
 
     const pb = await getAdminPB();
 
-    let filter = 'active = true';
+    const filters: string[] = [];
+    filters.push('active = true');
+    
     if (role === 'agente') {
-      filter = `role = "agente" && active = true`;
+      filters.push(`role = "agente"`);
     } else if (role === 'cliente') {
-      filter = `role = "cliente" && active = true`;
+      filters.push(`role = "cliente"`);
     }
+    
+    if (department) {
+      filters.push(`department = "${department}"`);
+    }
+
+    const filter = filters.join(' && ');
 
     const users = await pb.collection('users').getList(1, 100, {
       filter,
@@ -53,6 +63,7 @@ export async function GET(request: NextRequest) {
         lastName: u.lastName,
         role: u.role,
         active: u.active,
+        department: u.department,
       })),
       totalItems: users.totalItems,
     });

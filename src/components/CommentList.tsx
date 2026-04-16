@@ -136,7 +136,7 @@ export function CommentList({ ticketId, userRole = 'cliente' }: CommentListProps
 
       {/* Comments list */}
       {filteredComments.length === 0 ? (
-        <p className="text-gray-500">No hay comentarios aún</p>
+        <p className="text-muted-foreground">No hay comentarios aún</p>
       ) : (
         <div className="space-y-3">
           {filteredComments.map((comment) => (
@@ -146,13 +146,13 @@ export function CommentList({ ticketId, userRole = 'cliente' }: CommentListProps
                   {comment.expand?.author?.firstName} {comment.expand?.author?.lastName}
                 </div>
                 {comment.esInterno && (
-                  <Badge className="bg-yellow-100 text-yellow-800 text-xs">
+                  <Badge className="bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-100 text-xs">
                     Interno
                   </Badge>
                 )}
               </div>
-              <p className="text-sm text-gray-700 whitespace-pre-wrap">{comment.content}</p>
-              <p className="text-xs text-gray-400 mt-2">
+              <p className="text-sm text-card-foreground whitespace-pre-wrap">{comment.content}</p>
+              <p className="text-xs text-muted-foreground mt-2">
                 {formatDate(comment.createdAt)}
               </p>
             </div>

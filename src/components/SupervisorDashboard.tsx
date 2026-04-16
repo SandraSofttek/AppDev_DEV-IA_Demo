@@ -47,18 +47,18 @@ interface OldTicket {
 }
 
 const statusColors: Record<string, string> = {
-  nuevo: 'bg-blue-100 text-blue-800',
-  en_proceso: 'bg-yellow-100 text-yellow-800',
-  en_espera: 'bg-orange-100 text-orange-800',
-  resuelto: 'bg-green-100 text-green-800',
-  cerrado: 'bg-gray-100 text-gray-800',
+  nuevo: 'bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-100',
+  en_proceso: 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-100',
+  en_espera: 'bg-orange-100 text-orange-700 dark:bg-orange-900 dark:text-orange-100',
+  resuelto: 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-100',
+  cerrado: 'bg-muted text-muted-foreground',
 };
 
 const priorityColors: Record<string, string> = {
-  baja: 'bg-green-100 text-green-800',
-  media: 'bg-yellow-100 text-yellow-800',
-  alta: 'bg-orange-100 text-orange-800',
-  critica: 'bg-red-100 text-red-800',
+  baja: 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-100',
+  media: 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-100',
+  alta: 'bg-orange-100 text-orange-700 dark:bg-orange-900 dark:text-orange-100',
+  critica: 'bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-100',
 };
 
 export function SupervisorDashboard() {
@@ -158,7 +158,7 @@ export function SupervisorDashboard() {
         {statusOrder.map((status) => (
           <Card key={status} className="text-center">
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-normal text-gray-600 capitalize">
+              <CardTitle className="text-sm font-normal text-muted-foreground capitalize">
                 {status.replace('_', ' ')}
               </CardTitle>
             </CardHeader>
@@ -196,7 +196,7 @@ export function SupervisorDashboard() {
         </CardHeader>
         <CardContent>
           {agentWorkload.length === 0 ? (
-            <p className="text-gray-500 text-center py-4">No hay agentes</p>
+            <p className="text-muted-foreground text-center py-4">No hay agentes</p>
           ) : (
             <div className="overflow-x-auto">
               <Table>
@@ -219,7 +219,7 @@ export function SupervisorDashboard() {
                       <TableCell>{agent.openCount}</TableCell>
                       <TableCell>{agent.resolvedCount}</TableCell>
                       <TableCell>
-                        <Badge className={agent.resolutionRate >= 70 ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}>
+                        <Badge className={agent.resolutionRate >= 70 ? 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-100' : 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-100'}>
                           {agent.resolutionRate}%
                         </Badge>
                       </TableCell>
@@ -251,7 +251,7 @@ export function SupervisorDashboard() {
         </CardHeader>
         <CardContent>
           {oldTickets.length === 0 ? (
-            <p className="text-gray-500 text-center py-4">
+            <p className="text-muted-foreground text-center py-4">
               No hay tickets abiertos antiguos
             </p>
           ) : (
@@ -273,7 +273,7 @@ export function SupervisorDashboard() {
                       <TableCell className="font-medium">
                         <Link
                           href={`/tickets/${ticket.id}`}
-                          className="hover:underline text-blue-600"
+                          className="hover:underline text-primary"
                         >
                           {ticket.ticketNumber}
                         </Link>

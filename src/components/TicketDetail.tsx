@@ -57,19 +57,19 @@ interface History {
 }
 
 const statusColors: Record<string, string> = {
-  nuevo: 'bg-blue-100 text-blue-800',
-  en_proceso: 'bg-yellow-100 text-yellow-800',
-  en_espera: 'bg-orange-100 text-orange-800',
-  resuelto: 'bg-green-100 text-green-800',
-  reabierto: 'bg-red-100 text-red-800',
-  cerrado: 'bg-gray-100 text-gray-800',
+  nuevo: 'bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-100',
+  en_proceso: 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-100',
+  en_espera: 'bg-orange-100 text-orange-700 dark:bg-orange-900 dark:text-orange-100',
+  resuelto: 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-100',
+  reabierto: 'bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-100',
+  cerrado: 'bg-muted text-muted-foreground',
 };
 
 const priorityColors: Record<string, string> = {
-  baja: 'bg-green-100 text-green-800',
-  media: 'bg-yellow-100 text-yellow-800',
-  alta: 'bg-orange-100 text-orange-800',
-  critica: 'bg-red-100 text-red-800',
+  baja: 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-100',
+  media: 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-100',
+  alta: 'bg-orange-100 text-orange-700 dark:bg-orange-900 dark:text-orange-100',
+  critica: 'bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-100',
 };
 
 export function TicketDetail({ ticketId, onClose }: TicketDetailProps) {
@@ -196,7 +196,7 @@ export function TicketDetail({ ticketId, onClose }: TicketDetailProps) {
       <div className="flex justify-between items-start">
         <div>
           <h2 className="text-2xl font-bold">{ticket.title}</h2>
-          <p className="text-gray-500">{ticket.ticketNumber}</p>
+          <p className="text-muted-foreground">{ticket.ticketNumber}</p>
         </div>
         <div className="flex gap-2">
           {onClose && (
@@ -223,19 +223,19 @@ export function TicketDetail({ ticketId, onClose }: TicketDetailProps) {
       {/* Status and Priority */}
       <div className="flex gap-4">
         <div>
-          <span className="text-sm text-gray-500">Estado: </span>
+          <span className="text-sm text-muted-foreground">Estado: </span>
           <Badge className={statusColors[ticket.status]}>
             {ticket.status.replace('_', ' ')}
           </Badge>
         </div>
         <div>
-          <span className="text-sm text-gray-500">Prioridad: </span>
+          <span className="text-sm text-muted-foreground">Prioridad: </span>
           <Badge className={priorityColors[ticket.priority]}>
             {ticket.priority}
           </Badge>
         </div>
         <div>
-          <span className="text-sm text-gray-500">Categoría: </span>
+          <span className="text-sm text-muted-foreground">Categoría: </span>
           <span className="capitalize">{ticket.category}</span>
         </div>
       </div>
@@ -253,7 +253,7 @@ export function TicketDetail({ ticketId, onClose }: TicketDetailProps) {
           <div className="space-y-2">
             {ticket.attachments.map((attachment) => (
               <div key={attachment.filename} className="flex items-center gap-2 p-2 border rounded hover:bg-gray-50">
-                <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
                 </svg>
                 <a
@@ -274,28 +274,28 @@ export function TicketDetail({ ticketId, onClose }: TicketDetailProps) {
       {(!ticket.attachments || ticket.attachments.length === 0) && (
         <div>
           <h3 className="font-semibold mb-2">Archivos Adjuntos</h3>
-          <p className="text-gray-500 text-sm">Sin archivos adjuntos</p>
+          <p className="text-muted-foreground text-sm">Sin archivos adjuntos</p>
         </div>
       )}
 
       {/* Details */}
       <div className="grid grid-cols-2 gap-4 text-sm">
         <div>
-          <span className="text-gray-500">Departamento: </span>
+          <span className="text-muted-foreground">Departamento: </span>
           <span>{ticket.departmentName || 'No asignado'}</span>
         </div>
         <div>
-          <span className="text-gray-500">Cliente: </span>
+          <span className="text-muted-foreground">Cliente: </span>
           <span>{ticket.expand?.createdBy?.firstName} {ticket.expand?.createdBy?.lastName}</span>
         </div>
         {ticket.expand?.assignedTo && (
           <div>
-            <span className="text-gray-500">Asignado a: </span>
+            <span className="text-muted-foreground">Asignado a: </span>
             <span>{ticket.expand.assignedTo.firstName} {ticket.expand.assignedTo.lastName}</span>
           </div>
         )}
         <div>
-          <span className="text-gray-500">Creado: </span>
+          <span className="text-muted-foreground">Creado: </span>
           <span>{formatDate(ticket.createdAt)}</span>
         </div>
       </div>
@@ -345,7 +345,7 @@ export function TicketDetail({ ticketId, onClose }: TicketDetailProps) {
 
         {/* Comment list */}
         {filteredComments.length === 0 ? (
-          <p className="text-gray-500">No hay comentarios</p>
+          <p className="text-muted-foreground">No hay comentarios</p>
         ) : (
           <div className="space-y-4">
             {filteredComments.map((comment) => (
@@ -360,8 +360,8 @@ export function TicketDetail({ ticketId, onClose }: TicketDetailProps) {
                     </Badge>
                   )}
                 </div>
-                <p className="text-sm text-gray-600">{comment.content}</p>
-                <p className="text-xs text-gray-400 mt-2">
+                <p className="text-sm text-muted-foreground">{comment.content}</p>
+                <p className="text-xs text-muted-foreground mt-2">
                   {formatDate(comment.createdAt)}
                 </p>
               </div>
@@ -375,7 +375,7 @@ export function TicketDetail({ ticketId, onClose }: TicketDetailProps) {
         <h3 className="font-semibold mb-4">Historial de Cambios</h3>
 
         {history.length === 0 ? (
-          <p className="text-gray-500">No hay cambios registrados</p>
+          <p className="text-muted-foreground">No hay cambios registrados</p>
         ) : (
           <div className="space-y-2">
             {history.map((item) => (
@@ -385,10 +385,10 @@ export function TicketDetail({ ticketId, onClose }: TicketDetailProps) {
                   {item.fieldChanged === 'priority' && 'Cambio de prioridad'}
                   {item.fieldChanged === 'assignedTo' && 'Asignación'}
                 </div>
-                <p className="text-gray-600">
+                <p className="text-muted-foreground">
                   {item.oldValue || '(ninguno)'} → <strong>{item.newValue}</strong>
                 </p>
-                <p className="text-xs text-gray-400">
+                <p className="text-xs text-muted-foreground">
                   {item.expand?.changedBy?.firstName} {item.expand?.changedBy?.lastName} • {formatDate(item.createdAt)}
                 </p>
               </div>
